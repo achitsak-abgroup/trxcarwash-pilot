@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" role="img" aria-label="T-REX">
+  <style>
+    .trex { font: 900 60px 'Figtree','Helvetica',sans-serif; fill:currentColor; letter-spacing:-2.5px; }
+  </style>
+  <text x="120" y="56" text-anchor="middle" class="trex">T-REX</text>
+</svg>

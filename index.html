@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T-REX Car Wash</title>
+<meta name="description" content="T-REX Car Wash เครื่องล้างรถอัตโนมัติสัญชาติไทย ล้างไว สะอาดทั่วถึง ปลอดภัยกับสีรถ พร้อมให้บริการทั่วประเทศ">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Itim&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="nav__logo" aria-label="T-REX Car Wash">
+      <img src="images/logo-trex-white.svg" alt="T-REX Car Wash" height="42">
+    </a>
+    <nav class="nav__menu" aria-label="หลัก">
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#machine">เครื่องล้างรถ</a>
+      <a href="#services">แพ็กเกจ</a>
+      <a href="#how">ขั้นตอน</a>
+      <a href="#locations">สาขา</a>
+      <a href="#faq">คำถาม</a>
+    </nav>
+    <a href="#contact" class="btn btn--primary nav__cta">ติดต่อเรา</a>
+    <button class="nav__toggle" aria-label="เปิดเมนู" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ TRUSTED / MARQUEE (top strip) ============ -->
+<section class="marquee" aria-label="คุณสมบัติเด่น">
+  <div class="marquee__track">
+    <span>CONTOUR FOLLOWING</span><span class="dot"></span>
+    <span>SOFT TOUCH BRUSHES</span><span class="dot"></span>
+    <span>WATER SAVING</span><span class="dot"></span>
+    <span>3 MINUTES WASH</span><span class="dot"></span>
+    <span>24/7 SELF-SERVICE</span><span class="dot"></span>
+    <span>CONTOUR FOLLOWING</span><span class="dot"></span>
+    <span>SOFT TOUCH BRUSHES</span><span class="dot"></span>
+    <span>WATER SAVING</span><span class="dot"></span>
+    <span>3 MINUTES WASH</span><span class="dot"></span>
+    <span>24/7 SELF-SERVICE</span><span class="dot"></span>
+  </div>
+</section>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg-shape" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="hero__kicker">24HR SELF-SERVICE CAR WASH</span>
+      <h1 class="hero__title">
+        <span class="hero__brand">T-REX</span>
+        สะอาดจริง<br>
+        แห้งไวใน <span class="accent">3 นาที</span>
+      </h1>
+      <p class="hero__lead">
+        ลงทุนครั้งเดียว เริ่มต้นเพียง <strong>1.99 ลบ.</strong>
+        คืนทุนใน <strong>2 ปี</strong> สร้างรายได้แบบ Passive ตลอด 24 ชั่วโมง
+        เหมาะกับปั๊มน้ำมัน คอมมูนิตี้มอลล์ โชว์รูม หรือพื้นที่เชิงพาณิชย์ทุกรูปแบบ
+      </p>
+      <div class="hero__cta">
+        <a href="#services" class="btn btn--primary btn--lg">
+          ดูแพ็กเกจบริการ
+          <svg class="btn__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contact" class="btn btn--ghost btn--lg">คุยกับทีมธุรกิจ</a>
+      </div>
+      <ul class="hero__stats">
+        <li><strong>3</strong><span>นาที/คัน</span></li>
+        <li><strong>2 ปี</strong><span>จุดคืนทุน</span></li>
+        <li><strong>24/7</strong><span>Self-service</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__card">
+        <img src="images/trex-machine-front.jpg" alt="เครื่องล้างรถ T-REX TX535" loading="eager">
+      </div>
+      <div class="hero__badge">
+        <span class="hand">NEW!</span>
+        <strong>TX535</strong>
+        <small>รุ่นล่าสุด</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="container about__inner">
+    <div class="about__copy">
+      <span class="kicker">เกี่ยวกับ T-REX</span>
+      <h2>ล้างรถยุคใหม่ <span class="accent">ไวเท่าใจ อ่อนโยนกับสี</span></h2>
+      <p>
+        T-REX Car Wash คือระบบล้างรถอัตโนมัติแบบ Contour Following
+        ที่ใช้หัวแปรงรุ่นใหม่ สัมผัสตัวรถอย่างนุ่มนวล
+        พร้อมเซ็นเซอร์ความละเอียดสูงคอยติดตามรูปทรงของรถ
+        เพื่อให้แน่ใจว่าทุกจุดของรถคุณได้รับการล้างอย่างสะอาดและปลอดภัย
+      </p>
+      <p>
+        ออกแบบและผลิตภายใต้มาตรฐานอุตสาหกรรม พร้อมทีมเทคนิค
+        ของ AB Group ที่ดูแลเครื่องของคุณได้ 24/7
+      </p>
+      <div class="about__pillars">
+        <div class="pillar">
+          <span class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="10" y="8" width="28" height="8" rx="2"/>
+              <path d="M14 18v22M20 18v22M26 18v22M32 18v22"/>
+            </svg>
+          </span>
+          <h3>TP+ CottonBrush<sup class="tm">™</sup></h3>
+          <p>Brush Technology ที่ไม่ทิ้งรอยขนแมวด้วยนวัตกรรมเส้นใย <strong>Fiber Soft Touch</strong> สัมผัสนุ่มลึก ปลอดภัยกับสีรถทุกประเภท</p>
+        </div>
+
+        <div class="pillar">
+          <span class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="26" r="16"/>
+              <path d="M24 16v10l6 4"/>
+              <path d="M18 6h12"/>
+            </svg>
+          </span>
+          <h3>ล้างไว ทำเงินได้เร็วกว่า</h3>
+          <p>โปรแกรมล้างเริ่มต้นที่ <strong>3 นาที*</strong> รองรับปริมาณรถได้กว่า <strong>20 คันต่อชั่วโมง</strong></p>
+          <small class="pillar__note">*ขึ้นอยู่กับโปรแกรมที่ลูกค้าเลือก</small>
+        </div>
+
+        <div class="pillar">
+          <span class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 6c-8 10-14 17-14 24a14 14 0 0028 0c0-7-6-14-14-24z"/>
+              <path d="M18 28a6 6 0 006 6"/>
+            </svg>
+          </span>
+          <h3>ประหยัดน้ำ ลดต้นทุน</h3>
+          <p>ระบบประหยัดน้ำเพียง <strong>110 ลิตรต่อรอบ</strong> ใช้น้ำน้อยกว่าระบบล้างแบบไม่มีแปรงถึง 30-50%</p>
+        </div>
+
+        <div class="pillar">
+          <span class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 4l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V10z"/>
+              <path d="M18 24l5 5 9-11"/>
+            </svg>
+          </span>
+          <h3>ปลอดภัยด้วย Photoelectric Sensor</h3>
+          <p>เซ็นเซอร์ Photoelectric ป้องกันการชนระหว่างเครื่องและรถ พร้อม <strong>Anti-collision Safety System</strong> หยุดอัตโนมัติก่อนสัมผัสตัวรถ</p>
+        </div>
+
+        <div class="pillar pillar--featured">
+          <span class="pillar__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 10h28v8l-10 10v12l-8-4V28L10 18z"/>
+              <circle cx="24" cy="38" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <h3>ระบบ Water Softening</h3>
+          <p>ทำน้ำอ่อน ลดการเกิดตะกรันในระบบ ยืดอายุการใช้งานของเครื่อง และให้ผลล้างสะอาดคมชัดกว่า</p>
+          <small class="pillar__note">*อุปกรณ์มาตรฐาน ไม่คิดเงินเพิ่ม</small>
+        </div>
+      </div>
+    </div>
+    <div class="about__frame">
+      <div class="about__frame-inner">
+        <div class="about__tag"><span class="hand">Hello!</span></div>
+        <img src="images/logo-tx.svg" alt="tx submark" class="about__tx">
+        <div class="about__quote">
+          <p>"ล้างรถให้คุณ เหมือนที่เราล้างรถของเราเอง"</p>
+          <small>— ทีมงาน T-REX</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MACHINE / PRODUCT ============ -->
+<section class="section machine" id="machine">
+  <div class="container">
+    <header class="section__header">
+      <span class="kicker">เครื่องล้างรถ T-REX</span>
+      <h2>รุ่น <span class="accent">TX535</span> — เรือธงของเรา</h2>
+      <p>พื้นที่ติดตั้งกะทัดรัด ให้บริการได้เร็ว พร้อมหน้าจอสั่งการใช้งานง่าย</p>
+    </header>
+
+    <div class="machine__grid">
+      <div class="machine__photo">
+        <img src="images/trex-machine-front.jpg" alt="เครื่องล้างรถ T-REX TX535 มุมหน้า">
+        <span class="machine__label">หน้าเครื่อง</span>
+      </div>
+      <div class="machine__photo">
+        <img src="images/trex-machine-diagram.jpg" alt="แผนผังการติดตั้งเครื่องล้างรถ T-REX TX535">
+        <span class="machine__label">แผนผังติดตั้ง</span>
+      </div>
+    </div>
+
+    <div class="specs">
+      <h3>สเปกเครื่อง</h3>
+      <div class="specs__grid">
+        <div class="spec"><strong>3,700 × 2,450 mm</strong><span>ขนาดเครื่อง (ก × ย)</span></div>
+        <div class="spec"><strong>2,900 mm</strong><span>ความสูง</span></div>
+        <div class="spec"><strong>3,290 mm</strong><span>ระยะรางกลาง</span></div>
+        <div class="spec"><strong>9,500 mm</strong><span>ความยาวราง</span></div>
+        <div class="spec"><strong>2.2 kW</strong><span>Air Compressor</span></div>
+        <div class="spec"><strong>≥ 2 ตัน</strong><span>Water Tank</span></div>
+        <div class="spec"><strong>3 แปรงหลัก</strong><span>Contour Following</span></div>
+        <div class="spec"><strong>1 ปี</strong><span>รับประกัน</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVESTMENT PACKAGES ============ -->
+<section class="section services" id="services">
+  <div class="container">
+    <header class="section__header services__header">
+      <span class="kicker">แพ็กเกจลงทุน</span>
+      <h2>เริ่มต้นธุรกิจ <span class="accent">ตามสเกลที่ใช่</span></h2>
+      <p>เลือกแพ็กเกจที่ตอบโจทย์พื้นที่และงบลงทุนของคุณ</p>
+    </header>
+
+    <div class="packages">
+      <article class="pkg">
+        <header>
+          <small>STARTER</small>
+          <h3>TX535 Starter</h3>
+        </header>
+        <div class="pkg__price"><span>฿</span><strong>1.99</strong><em>ลบ.</em></div>
+        <ul>
+          <li>เครื่อง TX535 พร้อมจัดส่งถึงไซต์</li>
+          <li>ติดตั้งมาตรฐาน พร้อมเดินเครื่อง</li>
+          <li>ประกัน 1 ปี</li>
+          <li>คู่มือ + อบรมผ่านออนไลน์</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost btn--block">ขอใบเสนอราคา</a>
+      </article>
+
+      <article class="pkg pkg--featured">
+        <span class="pkg__ribbon">แนะนำ</span>
+        <header>
+          <small>POPULAR</small>
+          <h3>TX535 Business</h3>
+        </header>
+        <div class="pkg__price"><span>฿</span><strong>2.49</strong><em>ลบ.</em></div>
+        <ul>
+          <li>ทุกอย่างใน Starter</li>
+          <li>ติดตั้ง Full Turnkey + Site Survey</li>
+          <li>ตู้รับชำระเงินอัตโนมัติ (QR / บัตร)</li>
+          <li>ประกันขยายเป็น 2 ปี</li>
+          <li>อบรมทีมหน้างาน On-site</li>
+        </ul>
+        <a href="#contact" class="btn btn--primary btn--block">ขอใบเสนอราคา</a>
+      </article>
+
+      <article class="pkg">
+        <header>
+          <small>ENTERPRISE</small>
+          <h3>TX535 Enterprise</h3>
+        </header>
+        <div class="pkg__price"><span>฿</span><strong>2.99</strong><em>ลบ.</em></div>
+        <ul>
+          <li>ทุกอย่างใน Business</li>
+          <li>Project Manager ประจำโครงการ</li>
+          <li>ประกัน 3 ปี + บริการด่วน 24 ชม.</li>
+          <li>Launch Kit สื่อการตลาด</li>
+          <li>Dashboard ยอดขาย &amp; สถิติการใช้งาน</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost btn--block">ขอใบเสนอราคา</a>
+      </article>
+    </div>
+
+    <p class="packages__note">* ราคาข้างต้นยังไม่รวมภาษีมูลค่าเพิ่ม และค่าเตรียมพื้นที่ (น้ำ ไฟ ท่อระบาย) ตามหน้างาน</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section how" id="how">
+  <div class="container">
+    <header class="section__header">
+      <span class="kicker">ขั้นตอนง่ายๆ</span>
+      <h2>ล้างรถกับ T-REX <span class="accent">แค่ 3 ขั้นตอน</span></h2>
+    </header>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step__num">01</span>
+        <h3>ขับรถเข้าช่องล้าง</h3>
+        <p>จอดตามแนวราง รถของคุณจะถูกจัดตำแหน่งโดยอัตโนมัติ</p>
+      </li>
+      <li class="step step--arrow">
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </li>
+      <li class="step">
+        <span class="step__num">02</span>
+        <h3>เลือกแพ็กเกจที่ชอบ</h3>
+        <p>กดเลือกจากหน้าจอสัมผัสหรือสแกน QR เพื่อจ่ายได้ทันที</p>
+      </li>
+      <li class="step step--arrow">
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </li>
+      <li class="step">
+        <span class="step__num">03</span>
+        <h3>รอ 3 นาที เสร็จ!</h3>
+        <p>เป่าแห้งอัตโนมัติ ขับออกได้เลย ไม่ต้องเช็ดต่อ</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ LOCATIONS ============ -->
+<section class="section locations" id="locations">
+  <div class="container">
+    <header class="section__header">
+      <span class="kicker">สาขาของเรา</span>
+      <h2>พบเราได้ที่ <span class="accent">ทุกมุมเมือง</span></h2>
+      <p>พร้อมเปิดสาขาใหม่ทั่วประเทศไทยเร็วๆ นี้</p>
+    </header>
+
+    <div class="loc-grid">
+      <article class="loc">
+        <div class="loc__pin">01</div>
+        <h3>สาขา สยาม</h3>
+        <p>ถ.พระราม 1 กรุงเทพฯ</p>
+        <small>เปิดบริการ 06:00 — 22:00</small>
+        <span class="loc__status">เปิดแล้ว</span>
+      </article>
+      <article class="loc">
+        <div class="loc__pin">02</div>
+        <h3>สาขา บางนา</h3>
+        <p>ถ.บางนา-ตราด กรุงเทพฯ</p>
+        <small>เปิดบริการ 06:00 — 22:00</small>
+        <span class="loc__status">เปิดแล้ว</span>
+      </article>
+      <article class="loc loc--soon">
+        <div class="loc__pin">03</div>
+        <h3>สาขา รัชดา</h3>
+        <p>ถ.รัชดาภิเษก กรุงเทพฯ</p>
+        <small>เปิดเร็วๆ นี้</small>
+        <span class="loc__status loc__status--soon">Coming Soon</span>
+      </article>
+      <article class="loc loc--soon">
+        <div class="loc__pin">04</div>
+        <h3>สาขา เชียงใหม่</h3>
+        <p>ตัวเมือง เชียงใหม่</p>
+        <small>เปิดเร็วๆ นี้</small>
+        <span class="loc__status loc__status--soon">Coming Soon</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container faq__wrap">
+    <header class="section__header">
+      <span class="kicker">คำถามที่พบบ่อย</span>
+      <h2>เรื่อง T-REX <span class="accent">ที่คุณอยากรู้</span></h2>
+    </header>
+
+    <div class="faq__list">
+      <details class="faq__item" open>
+        <summary>แปรงล้างจะทำให้รถเป็นรอยไหม?</summary>
+        <div>แปรงของ T-REX เป็นแบบ Soft Touch รุ่นใหม่ ปลอดภัยต่อสีรถ ผ่านการทดสอบตามมาตรฐานสากล</div>
+      </details>
+      <details class="faq__item">
+        <summary>ใช้เวลาล้างรถนานแค่ไหน?</summary>
+        <div>ประมาณ 3 นาที/คัน สำหรับแพ็กเกจพื้นฐาน และสูงสุด 5 นาทีสำหรับ T-REX Ultra</div>
+      </details>
+      <details class="faq__item">
+        <summary>รับรถทุกขนาดไหม?</summary>
+        <div>รองรับรถยนต์ส่วนบุคคลและ SUV ขนาดสูงไม่เกิน 2.3 เมตร ยาวไม่เกิน 5.5 เมตร</div>
+      </details>
+      <details class="faq__item">
+        <summary>จ่ายเงินยังไงได้บ้าง?</summary>
+        <div>รับทั้งเงินสด, บัตรเครดิต, พร้อมเพย์, True Money, และ e-Voucher ของ AB Group</div>
+      </details>
+      <details class="faq__item">
+        <summary>เป็นเจ้าของธุรกิจ สนใจติดตั้ง T-REX ที่ปั๊มน้ำมันของตัวเอง?</summary>
+        <div>ยินดีครับ <a href="#contact" class="faq__link">กรอกแบบฟอร์มติดต่อเรา</a> เพื่อให้ทีมธุรกิจของเราติดต่อกลับไปปรึกษาเรื่องการติดตั้งและแพ็กเกจที่เหมาะกับคุณ</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / CONTACT ============ -->
+<section class="cta" id="contact">
+  <div class="container cta__inner">
+    <div class="cta__copy">
+      <span class="hand">Let's wash!</span>
+      <h2>พร้อมให้ T-REX <br>ดูแลรถของคุณ</h2>
+      <p>ติดต่อเราวันนี้ เพื่อหาแพ็กเกจที่เหมาะกับคุณ หรือสอบถามเรื่องการติดตั้งเครื่องที่สถานีของคุณเอง</p>
+    </div>
+
+    <form class="cta__form" id="leadForm" data-form-id="contact-form" novalidate>
+      <label>
+        ชื่อ-นามสกุล
+        <input type="text" name="name" placeholder="ชื่อของคุณ" required>
+      </label>
+      <label>
+        อีเมล
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </label>
+      <label>
+        โทรศัพท์
+        <input type="tel" name="phone" placeholder="08x-xxx-xxxx">
+      </label>
+      <label>
+        เรื่องที่สนใจ
+        <select name="topic">
+          <option>สอบถามแพ็กเกจลงทุน</option>
+          <option>ติดตั้งเครื่องที่สถานีของฉัน</option>
+          <option>ร่วมเป็นพาร์ตเนอร์</option>
+          <option>อื่นๆ</option>
+        </select>
+      </label>
+      <label class="cta__textarea">
+        ข้อความ
+        <textarea name="message" rows="3" placeholder="รายละเอียดที่อยากให้เราทราบ..."></textarea>
+      </label>
+      <!-- Honeypot: humans don't see or fill this. Bots usually do. -->
+      <div class="cta__hp" aria-hidden="true">
+        <label>Leave this empty
+          <input type="text" name="hp" tabindex="-1" autocomplete="off">
+        </label>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit">
+        <span class="btn__label">ส่งข้อความ</span>
+        <svg class="btn__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="cta__thanks" hidden>ขอบคุณค่ะ ทีมงานจะติดต่อกลับโดยเร็วที่สุด 🧡</p>
+      <p class="cta__error" hidden>ส่งไม่สำเร็จชั่วคราว กำลังเปิดโปรแกรมอีเมลให้คุณแทน...</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="container foot__inner">
+    <div class="foot__brand">
+      <img src="images/logo-trex-white.svg" alt="T-REX Car Wash" height="46">
+      <p>ล้างรถยุคใหม่ ไว สะอาด ปลอดภัย<br>เพื่อนคู่ใจของคนรักรถ</p>
+    </div>
+    <div class="foot__col">
+      <h4>แพ็กเกจลงทุน</h4>
+      <a href="#services">TX535 Starter</a>
+      <a href="#services">TX535 Business</a>
+      <a href="#services">TX535 Enterprise</a>
+    </div>
+    <div class="foot__col">
+      <h4>บริษัท</h4>
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#locations">สาขา</a>
+      <a href="#faq">คำถามที่พบบ่อย</a>
+    </div>
+    <div class="foot__col">
+      <h4>ติดต่อ</h4>
+      <a href="mailto:trx@abgroup.co.th">trx@abgroup.co.th</a>
+      <a href="tel:+66849939113">084-993-9113</a>
+      <a href="https://www.facebook.com/trxcarwash" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/trxcarwash" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <div class="container foot__bottom-inner">
+      <small>© 2026 T-REX Car Wash — a brand of AB Group. All rights reserved.</small>
+      <small><a href="#">Privacy</a> · <a href="#">Terms</a></small>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
