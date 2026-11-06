@@ -8,7 +8,7 @@ window.TRX_CONFIG = {
   // Full URL of the Gateway lead intake API (no trailing slash on the base).
   // Set this once you know the Gateway host.
   // Example: "https://gateway.abgroup.co.th/api/web-service/leads"
-  LEADS_ENDPOINT: "",
+  LEADS_ENDPOINT: "https://gateway.abgroup.co.th/api/web-service/leads",
 
   // Identifier that matches the row in `ws_sites.domain` on Gateway.
   // Must be lowercase, no protocol, no www.
