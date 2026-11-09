@@ -42,7 +42,7 @@
       if (s.el.offsetTop <= y) active = s;
     }
     sections.forEach(function (s) {
-      s.link.style.color = (s === active) ? 'var(--sun)' : '';
+      s.link.style.color = (s === active) ? 'var(--orange)' : '';
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
