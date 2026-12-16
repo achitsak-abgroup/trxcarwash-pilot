@@ -143,3 +143,41 @@
     });
   }
 })();
+
+/* ---- Why T-REX: pinned horizontal scroll ---- */
+(function () {
+  const track = document.querySelector('[data-why-track]');
+  const row   = document.querySelector('[data-why-row]');
+  const fill  = document.querySelector('[data-why-progress]');
+  const stepNum  = document.querySelector('[data-why-step-num]');
+  const stepName = document.querySelector('[data-why-step-name]');
+  if (!track || !row) return;
+
+  // Mobile falls back to native horizontal swipe — no transform driving
+  const mql = window.matchMedia('(max-width: 900px)');
+  if (mql.matches) return;
+
+  const names = ['AB Group Ecosystem','Scan-Pay-Wash','TP+ Wallet','T-REX Point','T-REX Eye'];
+  const nums  = ['01','02','03','04','05'];
+
+  function run() {
+    const rect = track.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const total = track.offsetHeight - vh;
+    const scrolled = Math.max(0, Math.min(total, -rect.top));
+    const progress = total > 0 ? scrolled / total : 0;
+
+    const stageW = window.innerWidth || document.documentElement.clientWidth;
+    const maxTranslate = Math.max(0, row.scrollWidth - stageW);
+    row.style.transform = 'translate3d(' + (-maxTranslate * progress) + 'px, 0, 0)';
+
+    if (fill) fill.style.width = (progress * 100) + '%';
+    const idx = Math.min(4, Math.round(progress * 4));
+    if (stepNum)  stepNum.textContent  = nums[idx];
+    if (stepName) stepName.textContent = names[idx];
+  }
+  const onScroll = function () { requestAnimationFrame(run); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  run();
+})();
