@@ -200,3 +200,46 @@
   window.addEventListener('resize', onScroll);
   run();
 })();
+
+/* ---- ROI calculator ---- */
+(function(){
+  const carsIn = document.getElementById('roiCars');
+  const priceIn = document.getElementById('roiPrice');
+  if (!carsIn || !priceIn) return;
+
+  const INVESTMENT = 2290000;   // 2.19M machine + 100K marketing
+  const OPEX = 34000;           // monthly operating expenses
+  const DAYS = 30;
+
+  function fmt(n){ return '฿' + Math.round(n).toLocaleString(); }
+  function yrs(n){
+    if (!isFinite(n) || n <= 0) return '—';
+    const y = n / 12;
+    return '~' + y.toFixed(1).replace(/\.0$/, '') + ' ปี';
+  }
+
+  function render(){
+    const cars = +carsIn.value;
+    const price = +priceIn.value;
+    const revenue = cars * price * DAYS;
+    const ebitda = Math.max(0, revenue - OPEX);
+    const payback = ebitda > 0 ? INVESTMENT / ebitda : Infinity;
+
+    document.getElementById('roiCarsOut').textContent = cars;
+    document.getElementById('roiPriceOut').textContent = price;
+    document.getElementById('roiCars2').textContent = cars;
+    document.getElementById('roiPrice2').textContent = price;
+    document.getElementById('roiRevenue').textContent = fmt(revenue);
+    document.getElementById('roiEbitda').textContent = fmt(ebitda);
+    document.getElementById('roiPayback').textContent = yrs(payback);
+
+    // paint slider fill
+    [carsIn, priceIn].forEach(el => {
+      const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+      el.style.setProperty('--v', pct + '%');
+    });
+  }
+  carsIn.addEventListener('input', render);
+  priceIn.addEventListener('input', render);
+  render();
+})();
