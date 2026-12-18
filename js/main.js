@@ -153,8 +153,10 @@
   const stepName = document.querySelector('[data-why-step-name]');
   if (!track || !row) return;
 
-  // Mobile falls back to native horizontal swipe — no transform driving
-  const mql = window.matchMedia('(max-width: 900px)');
+  // Only phones fall back to native horizontal swipe. iPad and anything
+  // wider keeps the pinned pattern — touch scroll drives the transform
+  // via the plain 'scroll' event the same way mouse wheel does.
+  const mql = window.matchMedia('(max-width: 640px)');
   if (mql.matches) return;
 
   const names = ['AB Group Ecosystem','Scan-Pay-Wash','TP+ Wallet','T-REX Point','T-REX Eye'];

@@ -907,29 +907,25 @@ p{ margin: 0; }
   transition: width 120ms linear;
 }
 
-/* -- Why: mobile falls back to horizontal swipe (no pin) -- */
-@media (max-width: 900px){
+/* -- Why: phones only fall back to horizontal swipe (no pin).
+   iPad and up keep the pinned pattern as designed — scroll with finger
+   vertically and the cards translate horizontally. -- */
+@media (max-width: 640px){
   .why__track{ height: auto; }
   .why__stage{ position: static; height: auto; overflow: visible; padding: 72px 0 32px; }
   .why__header{ position: static; padding: 0 20px 24px; flex-direction: column; align-items: flex-start; }
-  .why__header .why__hint{ display: none; }
   .why__rail{
     padding: 12px 20px 24px;
     overflow-x: auto; scroll-snap-type: x mandatory;
     gap: 16px;
     transform: none !important;
-    /* Hide native scrollbar — swipe gesture is the UX, not the bar */
-    scrollbar-width: none;         /* Firefox */
-    -ms-overflow-style: none;      /* legacy Edge/IE */
   }
-  .why__rail::-webkit-scrollbar{ display: none; }  /* Chrome/Safari */
   .why-card{
     flex: 0 0 290px; height: auto; min-height: 460px;
     scroll-snap-align: start;
     border-radius: 24px;
   }
   .why-card__big{ font-size: 36px; }
-  .why-card__big--md{ font-size: 28px; }
   .why__progress{ position: static; padding: 12px 20px 0; }
 }
 
