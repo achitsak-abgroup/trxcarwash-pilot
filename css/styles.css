@@ -920,6 +920,9 @@ p{ margin: 0; }
   .why__rail{
     padding: 12px 20px 24px;
     overflow-x: auto; scroll-snap-type: x mandatory;
+    /* Keep snap-start aligned with the heading, not with the raw
+       scroll container edge (which would ignore padding-left). */
+    scroll-padding-left: 20px;
     gap: 16px;
     transform: none !important;
   }
