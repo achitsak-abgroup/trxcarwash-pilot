@@ -787,9 +787,13 @@ p{ margin: 0; }
    WHY T-REX? — pinned horizontal scroll ecosystem rail
    ============================================================= */
 .why{ background: var(--panel); position: relative; }
-.why__track{ position: relative; height: 500vh; }  /* 100vh per card */
+/* Use dvh (dynamic viewport height) so iOS Safari's shrinking address bar
+   doesn't throw off the pin math — falls back to vh on older browsers. */
+.why__track{ position: relative; height: 500vh; height: 500dvh; }
 .why__stage{
-  position: sticky; top: 96px; height: calc(100vh - 96px);
+  position: sticky; top: 96px;
+  height: calc(100vh - 96px);
+  height: calc(100dvh - 96px);
   overflow: hidden;
   display: flex; flex-direction: column;
   padding: 28px 0 24px;
