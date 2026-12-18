@@ -1416,3 +1416,41 @@ p{ margin: 0; }
   .roi{ padding: 24px; }
   .roi__inputs{ padding: 22px; }
 }
+
+/* ---- Partners section ---- */
+.partners{ background: var(--panel); }
+.partners__group{ margin-top: 36px; }
+.partners__group:first-of-type{ margin-top: 20px; }
+.partners__label{
+  display: block; text-align: center;
+  font-family: var(--f-head); font-weight: 800;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--mute); margin-bottom: 20px;
+}
+.partners__row{
+  display: flex; flex-wrap: wrap; gap: 16px;
+  justify-content: center; align-items: center;
+}
+.partner-logo{
+  background: #fff; border-radius: var(--radius-m);
+  padding: 20px 28px;
+  min-width: 140px; height: 86px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.partner-logo:hover{ transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.partner-logo img{ max-height: 46px; width: auto; max-width: 160px; display: block; }
+/* Simple Icons SVGs come as mono black glyphs — tint them per brand */
+.partner-logo--mono img{ filter: brightness(0) saturate(100%); }
+.partner-logo--green img{ filter: invert(45%) sepia(85%) saturate(1300%) hue-rotate(95deg) brightness(95%); }
+.partner-logo--wechat img{ filter: invert(50%) sepia(85%) saturate(600%) hue-rotate(95deg) brightness(90%); }
+.partner-logo span{
+  font-family: var(--f-head); font-weight: 900; font-size: 15px; color: var(--carbon);
+  letter-spacing: 0.3px;
+}
+@media (max-width: 640px){
+  .partner-logo{ min-width: 110px; padding: 14px 18px; height: 70px; }
+  .partner-logo img{ max-height: 36px; }
+}
