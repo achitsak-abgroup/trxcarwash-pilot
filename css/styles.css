@@ -35,6 +35,7 @@
   --f-hand: 'Itim', cursive;
 
   --maxw: 1200px;
+  --gutter: clamp(16px, 3vw, 40px);   /* side padding, same on every section */
 }
 
 /* ---------- Reset ---------- */
@@ -56,7 +57,10 @@ h1,h2,h3,h4{ font-family: var(--f-head); font-weight: 900; line-height:1.1; marg
 p{ margin: 0; }
 
 .container{
-  width: min(100% - 32px, var(--maxw));
+  /* Side padding grows from 16px on phones to 40px at the --maxw cutoff
+     so content never feels glued to the viewport edge on tablets and
+     narrow laptops. */
+  width: min(100% - (var(--gutter) * 2), var(--maxw));
   margin-inline: auto;
 }
 
@@ -811,7 +815,7 @@ p{ margin: 0; }
 }
 .why__header{
   flex: 0 0 auto;
-  padding: 0 max(16px, calc((100vw - var(--maxw)) / 2)) 20px;
+  padding: 0 max(var(--gutter), calc((100vw - var(--maxw)) / 2)) 20px;
   display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
 }
 .why__intro{ max-width: 760px; }
@@ -825,7 +829,7 @@ p{ margin: 0; }
 }
 .why__rail{
   display: flex; gap: 28px;
-  padding: 0 max(16px, calc((100vw - var(--maxw)) / 2));
+  padding: 0 max(var(--gutter), calc((100vw - var(--maxw)) / 2));
   will-change: transform;
   align-items: center; flex: 1 1 auto;
   min-height: 0;
@@ -920,13 +924,13 @@ p{ margin: 0; }
 @media (max-width: 640px){
   .why__track{ height: auto; }
   .why__stage{ position: static; height: auto; overflow: visible; padding: 72px 0 32px; }
-  .why__header{ position: static; padding: 0 20px 24px; flex-direction: column; align-items: flex-start; }
+  .why__header{ position: static; padding: 0 var(--gutter) 24px; flex-direction: column; align-items: flex-start; }
   .why__rail{
-    padding: 12px 20px 24px;
+    padding: 12px var(--gutter) 24px;
     overflow-x: auto; scroll-snap-type: x mandatory;
     /* Keep snap-start aligned with the heading, not with the raw
        scroll container edge (which would ignore padding-left). */
-    scroll-padding-left: 20px;
+    scroll-padding-left: var(--gutter);
     gap: 16px;
     transform: none !important;
   }
