@@ -48,6 +48,23 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Hide nav on scroll down, show on scroll up
+  var lastNavY = window.scrollY;
+  function onNavScroll() {
+    var y = window.scrollY;
+    var dy = y - lastNavY;
+    if (Math.abs(dy) < 6) return;        // ignore tiny jitter
+    if (y < 80) {
+      nav.classList.remove('nav--hidden'); // always show near top
+    } else if (dy > 0) {
+      nav.classList.add('nav--hidden');    // scrolling down -> hide
+    } else {
+      nav.classList.remove('nav--hidden'); // scrolling up -> show
+    }
+    lastNavY = y;
+  }
+  window.addEventListener('scroll', onNavScroll, { passive: true });
+
   // ---- Contact form: POST to AB Gateway Web Service lead intake ----
   // API spec: see docs/web-service-api.md in ABBlueLane/AB_Gateway
   const form = document.getElementById('leadForm');
