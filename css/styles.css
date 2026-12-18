@@ -741,8 +741,8 @@ p{ margin: 0; }
 /* Summary card */
 .cost__summary{
   position: sticky; top: 100px;
-  background: linear-gradient(180deg, var(--carbon) 0%, #2A2423 100%);
-  color: var(--paper);
+  background: linear-gradient(180deg, var(--orange) 0%, var(--orange-600) 100%);
+  color: #fff;
   border-radius: var(--radius-xl);
   padding: 32px 28px;
   display:grid; gap: 20px;
@@ -753,38 +753,49 @@ p{ margin: 0; }
   font-family: var(--f-head); font-weight: 800; font-size: 11px;
   letter-spacing: 3px; text-transform: uppercase; color: var(--sun);
 }
-.cost__summary header h3{ color: var(--paper); font-size: 22px; }
+.cost__summary header h3{ color: #fff; font-size: 22px; }
 .cost__sum-grid{ display:grid; gap: 14px; }
 .cost__sum-row{
   display:grid; gap: 2px;
   padding-bottom: 14px;
-  border-bottom: 1px dashed rgba(255,255,255,.12);
+  border-bottom: 1px dashed rgba(255,255,255,.28);
 }
 .cost__sum-row:last-child{ border-bottom: 0; padding-bottom: 0; }
 .cost__sum-row > span{
-  font-size: 13px; color: rgba(255,255,255,.65);
+  font-size: 13px; color: rgba(255,255,255,.82);
   letter-spacing: .3px;
 }
 .cost__sum-row > strong{
-  font: 900 22px/1.1 var(--f-head); color: var(--paper);
+  font: 900 22px/1.1 var(--f-head); color: #fff;
   letter-spacing: -.5px;
 }
 .cost__sum-row > small{
-  font-size: 11.5px; color: rgba(255,255,255,.5);
+  font-size: 11.5px; color: rgba(255,255,255,.75);
 }
 .cost__sum-row--total{
-  background: rgba(246,73,25,.12);
-  border: 1px solid rgba(246,73,25,.3);
+  background: rgba(0,0,0,.18);
+  border: 1px solid rgba(255,255,255,.22);
   border-radius: var(--radius-m);
   padding: 14px 16px; margin-top: 4px;
 }
 .cost__sum-row--total > span{ color: var(--sun); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 11px; }
-.cost__sum-row--total > strong{ font-size: 28px; color: var(--paper); }
-.cost__sum-row--total > small{ color: rgba(255,255,255,.65); }
+.cost__sum-row--total > strong{ font-size: 28px; color: #fff; }
+.cost__sum-row--total > small{ color: rgba(255,255,255,.85); }
 .cost__fineprint{
-  color: rgba(255,255,255,.5); font-size: 12px; line-height: 1.5; text-align: center;
+  color: rgba(255,255,255,.7); font-size: 12px; line-height: 1.5; text-align: center;
 }
-.cost__summary .btn--primary{ width: 100%; }
+.cost__summary .btn--primary{
+  width: 100%;
+  background: #fff; color: var(--orange);
+}
+.cost__summary .btn--primary:hover{
+  background: var(--carbon); color: #fff;
+}
+/* Strikethrough "เดิม X,XXX,XXX" needs lighter tint on orange bg */
+.cost__summary .cost__old-price{
+  color: rgba(255,255,255,.65);
+  text-decoration-color: rgba(255,255,255,.55);
+}
 
 /* ===========================================================
    RESPONSIVE
