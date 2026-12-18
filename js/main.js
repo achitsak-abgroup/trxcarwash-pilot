@@ -207,8 +207,8 @@
   const priceIn = document.getElementById('roiPrice');
   if (!carsIn || !priceIn) return;
 
-  const INVESTMENT = 2290000;   // 2.19M machine + 100K marketing
-  const OPEX = 34000;           // monthly operating expenses
+  const INVESTMENT = 1790000;   // 1.69M station + 100K marketing (promo)
+  const OPEX = 32500;           // monthly operating expenses (incl. TSI 3,500)
   const DAYS = 30;
 
   function fmt(n){ return '฿' + Math.round(n).toLocaleString(); }
