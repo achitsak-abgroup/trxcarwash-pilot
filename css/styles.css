@@ -661,6 +661,7 @@ p{ margin: 0; }
 .cost__item{
   display:grid; grid-template-columns: 48px 1fr; gap: 20px;
   position: relative;
+  scroll-margin-top: 100px;   /* clear the sticky nav when anchor-jumping */
 }
 .cost__marker{ position: relative; z-index: 1; }
 .cost__dot{
