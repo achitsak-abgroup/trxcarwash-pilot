@@ -1199,6 +1199,18 @@ p{ margin: 0; }
   background: var(--sun); opacity: 0.08;
   border-radius: 50%;
 }
+.promo-banner__sticker{
+  position: absolute;
+  top: -16px; right: 24px;
+  background: var(--sun); color: var(--carbon);
+  padding: 8px 18px; border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  transform: rotate(-5deg);
+  font-size: 18px; line-height: 1;
+  z-index: 2;
+  white-space: nowrap;
+}
+.promo-banner__sticker.hand{ color: var(--carbon); }
 .promo-banner__flag{
   background: var(--sun); color: var(--carbon);
   font-family: var(--f-head); font-weight: 900; font-size: 11px;
