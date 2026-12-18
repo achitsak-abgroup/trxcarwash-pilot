@@ -598,6 +598,15 @@ p{ margin: 0; }
   border: 1.5px solid var(--line); font: 400 15px var(--f-body); color: var(--ink);
   transition: border-color .15s ease;
 }
+.cta__form select{
+  /* Replace the browser default arrow with one that respects our padding */
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1A1A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
 .cta__form input:focus, .cta__form select:focus, .cta__form textarea:focus{
   outline: none; border-color: var(--orange);
 }
@@ -1461,3 +1470,17 @@ p{ margin: 0; }
   color: var(--orange); font-size: 13px; font-weight: 700;
   background: var(--orange-100); padding: 8px 14px; border-radius: var(--radius-m);
 }
+
+/* ---- Required-field asterisk ---- */
+.cta__req::after{
+  content: " *";
+  color: var(--orange);
+  font-weight: 900;
+}
+.cta__recaptcha-note{
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 11px; color: var(--mute);
+  margin-top: 6px; line-height: 1.5;
+}
+.cta__recaptcha-note a{ color: var(--mute); text-decoration: underline; }

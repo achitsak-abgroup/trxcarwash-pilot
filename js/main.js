@@ -126,19 +126,8 @@
 
     const captchaErr = form.querySelector('.cta__captcha-err');
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      hide(okMsg); hide(errMsg); hide(captchaErr);
-
-      if (!form.reportValidity()) return;
-
+    async function actuallySubmit() {
       const payload = buildPayload();
-      // Block submit until reCAPTCHA is solved (once the Google script has loaded)
-      if (typeof grecaptcha !== 'undefined' && grecaptcha.getResponse &&
-          !payload.recaptchaToken) {
-        show(captchaErr);
-        return;
-      }
       const endpoint = cfg.LEADS_ENDPOINT;
 
       // If endpoint isn't configured yet, go straight to mailto fallback
@@ -171,6 +160,50 @@
       } finally {
         if (btn) btn.disabled = false;
         if (btnLabel) btnLabel.textContent = 'ส่งข้อความ';
+      }
+    }
+
+    // Google calls this after an invisible reCAPTCHA passes. It's attached on
+    // window so the Google script (which loaded before main.js) can find it.
+    window.trxOnRecaptchaOk = function () {
+      hide(captchaErr);
+      actuallySubmit();
+    };
+
+    // Google Maps link is required except when the topic is "อื่นๆ"
+    const topicEl = document.getElementById('leadTopic');
+    const locEl = document.getElementById('leadLocation');
+    const locLabel = document.getElementById('leadLocationLabel');
+    function syncLocationRequired() {
+      if (!topicEl || !locEl) return;
+      const optional = topicEl.value === 'อื่นๆ';
+      locEl.required = !optional;
+      if (locLabel) locLabel.classList.toggle('cta__req', !optional);
+      if (locLabel) locLabel.firstChild && (
+        locLabel.textContent = optional
+          ? 'ลิงก์ Google Maps ของที่ตั้ง (ไม่บังคับ)'
+          : 'ลิงก์ Google Maps ของที่ตั้ง'
+      );
+    }
+    if (topicEl) {
+      topicEl.addEventListener('change', syncLocationRequired);
+      syncLocationRequired();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hide(okMsg); hide(errMsg); hide(captchaErr);
+
+      if (!form.reportValidity()) return;
+
+      // Trigger invisible reCAPTCHA; the data-callback fires actuallySubmit.
+      // If the script hasn't loaded (dev / offline), submit without a token
+      // so the form still works — gateway-side verify will no-op.
+      if (typeof grecaptcha !== 'undefined' && grecaptcha.execute) {
+        try { grecaptcha.execute(); }
+        catch (err) { show(captchaErr); }
+      } else {
+        actuallySubmit();
       }
     });
   }

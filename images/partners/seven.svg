@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60" fill="none">
-<rect width="160" height="60" rx="8" fill="#008855"/>
-<text x="80" y="27" font-family="'Figtree',sans-serif" font-weight="900" font-size="22" fill="#F58220" text-anchor="middle">7</text>
-<text x="80" y="48" font-family="'Figtree',sans-serif" font-weight="900" font-size="14" fill="#fff" text-anchor="middle" letter-spacing="2">ELEVEN</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 60" fill="none">
+<rect width="170" height="60" rx="8" fill="#008855"/>
+<rect x="0" y="0" width="170" height="20" fill="#F58220"/>
+<rect x="0" y="40" width="170" height="20" fill="#E60027"/>
+<text x="85" y="38" font-family="'Figtree',sans-serif" font-weight="900" font-size="22" fill="#fff" text-anchor="middle" letter-spacing="1">7-Eleven</text>
 </svg>

@@ -664,37 +664,6 @@
   </div>
 </section>
 
-<!-- ============ PARTNERS ============ -->
-<section class="section partners" id="partners">
-  <div class="container">
-    <header class="section__header">
-      <span class="kicker">Our Partners</span>
-      <h2>ร่วมเติบโตไปกับ <span class="accent">พาร์ตเนอร์ชั้นนำ</span></h2>
-      <p>พร้อมติดตั้งในเครือข่ายทำเลคุณภาพ และรองรับช่องทางการชำระเงินที่ลูกค้าใช้จริง</p>
-    </header>
-
-    <div class="partners__group">
-      <small class="partners__label">สถานีและทำเล</small>
-      <div class="partners__row">
-        <div class="partner-logo"><img src="images/partners/ptt.svg" alt="PTT" loading="lazy"></div>
-        <div class="partner-logo partner-logo--mono"><img src="images/partners/shell.svg" alt="Shell" loading="lazy"></div>
-        <div class="partner-logo"><img src="images/partners/bangchak.svg" alt="Bangchak" loading="lazy"></div>
-        <div class="partner-logo"><img src="images/partners/cj.svg" alt="CJ More" loading="lazy"></div>
-        <div class="partner-logo"><img src="images/partners/seven.svg" alt="7-Eleven" loading="lazy"></div>
-      </div>
-    </div>
-
-    <div class="partners__group">
-      <small class="partners__label">ช่องทางการชำระเงิน</small>
-      <div class="partners__row">
-        <div class="partner-logo"><img src="images/partners/truemoney.svg" alt="TrueMoney" loading="lazy"></div>
-        <div class="partner-logo partner-logo--mono partner-logo--green"><img src="images/partners/line.svg" alt="LINE Pay" loading="lazy"><span>LINE Pay</span></div>
-        <div class="partner-logo partner-logo--mono partner-logo--wechat"><img src="images/partners/wechat.svg" alt="WeChat Pay" loading="lazy"><span>WeChat Pay</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ HOW IT WORKS ============ -->
 <section class="section how" id="how">
   <div class="container">
@@ -902,6 +871,28 @@
   </div>
 </section>
 
+<!-- ============ PARTNERS ============ -->
+<section class="section partners" id="partners">
+  <div class="container">
+    <header class="section__header">
+      <span class="kicker">Our Partners</span>
+      <h2>ร่วมเติบโตไปกับ <span class="accent">พาร์ตเนอร์ชั้นนำ</span></h2>
+      <p>พร้อมติดตั้งในเครือข่ายทำเลคุณภาพ และรองรับช่องทางการชำระเงินที่ลูกค้าใช้จริง</p>
+    </header>
+
+    <div class="partners__row">
+      <div class="partner-logo"><img src="images/partners/ptt.svg" alt="PTT" loading="lazy"></div>
+      <div class="partner-logo partner-logo--mono"><img src="images/partners/shell.svg" alt="Shell" loading="lazy"></div>
+      <div class="partner-logo"><img src="images/partners/bangchak.svg" alt="Bangchak" loading="lazy"></div>
+      <div class="partner-logo"><img src="images/partners/cj.svg" alt="CJ More" loading="lazy"></div>
+      <div class="partner-logo"><img src="images/partners/seven.svg" alt="7-Eleven" loading="lazy"></div>
+      <div class="partner-logo"><img src="images/partners/truemoney.svg" alt="TrueMoney" loading="lazy"></div>
+      <div class="partner-logo partner-logo--mono partner-logo--green"><img src="images/partners/line.svg" alt="LINE Pay" loading="lazy"><span>LINE Pay</span></div>
+      <div class="partner-logo partner-logo--mono partner-logo--wechat"><img src="images/partners/wechat.svg" alt="WeChat Pay" loading="lazy"><span>WeChat Pay</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="section faq" id="faq">
   <div class="container faq__wrap">
@@ -946,32 +937,32 @@
 
     <form class="cta__form" id="leadForm" data-form-id="contact-form" novalidate>
       <label>
-        ชื่อ-นามสกุล
+        <span class="cta__req">ชื่อ-นามสกุล</span>
         <input type="text" name="name" placeholder="ชื่อของคุณ" required>
       </label>
       <label>
-        อีเมล
-        <input type="email" name="email" placeholder="you@example.com" required>
-      </label>
-      <label>
-        โทรศัพท์
+        <span class="cta__req">โทรศัพท์</span>
         <input type="tel" name="phone" placeholder="08x-xxx-xxxx" required>
       </label>
-      <label class="cta__textarea">
-        ลิงก์ Google Maps ของที่ตั้ง
-        <input type="url" name="location" required
-               placeholder="https://maps.app.goo.gl/..."
-               pattern="^https?://([a-zA-Z0-9.-]+\.)?(google\.[a-z.]+|goo\.gl|maps\.app\.goo\.gl)/.+"
-               title="วางลิงก์จาก Google Maps เช่น https://maps.app.goo.gl/XXXX หรือ https://www.google.com/maps/...">
+      <label>
+        อีเมล
+        <input type="email" name="email" placeholder="you@example.com">
       </label>
       <label>
-        เรื่องที่สนใจ
-        <select name="topic">
+        <span class="cta__req">เรื่องที่สนใจ</span>
+        <select name="topic" id="leadTopic">
           <option>สอบถามแพ็กเกจลงทุน</option>
           <option>ติดตั้งเครื่องที่สถานีของฉัน</option>
           <option>สนใจเสนอพื้นที่ให้เช่า</option>
           <option>อื่นๆ</option>
         </select>
+      </label>
+      <label class="cta__textarea" id="leadLocationField">
+        <span class="cta__req" id="leadLocationLabel">ลิงก์ Google Maps ของที่ตั้ง</span>
+        <input type="url" name="location" id="leadLocation" required
+               placeholder="https://maps.app.goo.gl/..."
+               pattern="^https?://([a-zA-Z0-9.-]+\.)?(google\.[a-z.]+|goo\.gl|maps\.app\.goo\.gl)/.+"
+               title="วางลิงก์จาก Google Maps เช่น https://maps.app.goo.gl/XXXX หรือ https://www.google.com/maps/...">
       </label>
       <label class="cta__textarea">
         ข้อความ
@@ -983,16 +974,17 @@
           <input type="text" name="hp" tabindex="-1" autocomplete="off">
         </label>
       </div>
-      <!-- reCAPTCHA v2. Replace data-sitekey with the real one for trxcarwash.com before deploy;
-           the key here is Google's public test key (always passes, labeled TEST). -->
-      <div class="cta__captcha">
-        <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
-      </div>
-      <p class="cta__captcha-err" hidden>กรุณายืนยันว่าคุณไม่ใช่โปรแกรมอัตโนมัติ</p>
+      <!-- Invisible reCAPTCHA v2 — triggered by the submit button. One-click flow:
+           ปุ่มเดียวส่ง; Google will only pop a challenge if the submission looks risky.
+           Replace data-sitekey with the real one for trxcarwash.com before deploy. -->
+      <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+           data-size="invisible" data-callback="trxOnRecaptchaOk" data-badge="bottomright"></div>
+      <p class="cta__captcha-err" hidden>reCAPTCHA ไม่ผ่านการตรวจสอบ ลองใหม่อีกครั้ง</p>
       <button class="btn btn--primary btn--lg" type="submit">
         <span class="btn__label">ส่งข้อความ</span>
         <svg class="btn__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
+      <p class="cta__recaptcha-note">ปกป้องโดย reCAPTCHA · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a></p>
       <p class="cta__thanks" hidden>ขอบคุณค่ะ ทีมงานจะติดต่อกลับโดยเร็วที่สุด 🧡</p>
       <p class="cta__error" hidden>ส่งไม่สำเร็จชั่วคราว กำลังเปิดโปรแกรมอีเมลให้คุณแทน...</p>
     </form>
