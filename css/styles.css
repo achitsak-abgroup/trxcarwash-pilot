@@ -786,7 +786,14 @@ p{ margin: 0; }
 /* =============================================================
    WHY T-REX? — pinned horizontal scroll ecosystem rail
    ============================================================= */
-.why{ background: var(--panel); position: relative; }
+.why{
+  background: var(--panel); position: relative;
+  /* Cards row is intentionally wider than the viewport (it slides in via
+     transform). overflow-x: clip keeps the horizontal bleed from adding
+     a page scrollbar; "clip" instead of "hidden" so descendant sticky
+     still pins correctly. */
+  overflow-x: clip;
+}
 /* Use dvh (dynamic viewport height) so iOS Safari's shrinking address bar
    doesn't throw off the pin math — falls back to vh on older browsers. */
 .why__track{ position: relative; height: 500vh; height: 500dvh; }
@@ -911,7 +918,11 @@ p{ margin: 0; }
     overflow-x: auto; scroll-snap-type: x mandatory;
     gap: 16px;
     transform: none !important;
+    /* Hide native scrollbar — swipe gesture is the UX, not the bar */
+    scrollbar-width: none;         /* Firefox */
+    -ms-overflow-style: none;      /* legacy Edge/IE */
   }
+  .why__rail::-webkit-scrollbar{ display: none; }  /* Chrome/Safari */
   .why-card{
     flex: 0 0 290px; height: auto; min-height: 460px;
     scroll-snap-align: start;
