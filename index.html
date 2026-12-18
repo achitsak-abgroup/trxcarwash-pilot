@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Itim&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
 
@@ -954,7 +955,14 @@
       </label>
       <label>
         โทรศัพท์
-        <input type="tel" name="phone" placeholder="08x-xxx-xxxx">
+        <input type="tel" name="phone" placeholder="08x-xxx-xxxx" required>
+      </label>
+      <label class="cta__textarea">
+        ลิงก์ Google Maps ของที่ตั้ง
+        <input type="url" name="location" required
+               placeholder="https://maps.app.goo.gl/..."
+               pattern="^https?://([a-zA-Z0-9.-]+\.)?(google\.[a-z.]+|goo\.gl|maps\.app\.goo\.gl)/.+"
+               title="วางลิงก์จาก Google Maps เช่น https://maps.app.goo.gl/XXXX หรือ https://www.google.com/maps/...">
       </label>
       <label>
         เรื่องที่สนใจ
@@ -975,6 +983,12 @@
           <input type="text" name="hp" tabindex="-1" autocomplete="off">
         </label>
       </div>
+      <!-- reCAPTCHA v2. Replace data-sitekey with the real one for trxcarwash.com before deploy;
+           the key here is Google's public test key (always passes, labeled TEST). -->
+      <div class="cta__captcha">
+        <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+      </div>
+      <p class="cta__captcha-err" hidden>กรุณายืนยันว่าคุณไม่ใช่โปรแกรมอัตโนมัติ</p>
       <button class="btn btn--primary btn--lg" type="submit">
         <span class="btn__label">ส่งข้อความ</span>
         <svg class="btn__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

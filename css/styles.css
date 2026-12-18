@@ -1454,3 +1454,10 @@ p{ margin: 0; }
   .partner-logo{ min-width: 110px; padding: 14px 18px; height: 70px; }
   .partner-logo img{ max-height: 36px; }
 }
+
+/* ---- reCAPTCHA + captcha error ---- */
+.cta__captcha{ display: flex; justify-content: flex-start; }
+.cta__captcha-err{
+  color: var(--orange); font-size: 13px; font-weight: 700;
+  background: var(--orange-100); padding: 8px 14px; border-radius: var(--radius-m);
+}

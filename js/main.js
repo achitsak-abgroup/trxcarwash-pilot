@@ -82,6 +82,7 @@
       name: 'ชื่อ-นามสกุล',
       email: 'E-mail',
       phone: 'โทรศัพท์',
+      location: 'Location (Google Maps)',
       topic: 'เรื่องที่สนใจ',
       message: 'ข้อความ'
     };
@@ -93,12 +94,17 @@
         const v = (data.get(k) || '').toString().trim();
         if (v) fields[FIELD_LABELS[k]] = v;
       });
+      // reCAPTCHA token lives outside FormData — read from the global when present
+      const recaptchaToken =
+        (typeof grecaptcha !== 'undefined' && grecaptcha.getResponse)
+          ? grecaptcha.getResponse() : '';
       return {
         site: cfg.SITE || location.hostname.replace(/^www\./, ''),
         page: location.pathname || '/',
         form: form.dataset.formId || 'contact-form',
         fields: fields,
         hp: (data.get('hp') || '').toString(),
+        recaptchaToken: recaptchaToken,
         submittedAt: new Date().toISOString()
       };
     }
@@ -118,13 +124,21 @@
     function show(el) { if (el) el.hidden = false; }
     function hide(el) { if (el) el.hidden = true; }
 
+    const captchaErr = form.querySelector('.cta__captcha-err');
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      hide(okMsg); hide(errMsg);
+      hide(okMsg); hide(errMsg); hide(captchaErr);
 
       if (!form.reportValidity()) return;
 
       const payload = buildPayload();
+      // Block submit until reCAPTCHA is solved (once the Google script has loaded)
+      if (typeof grecaptcha !== 'undefined' && grecaptcha.getResponse &&
+          !payload.recaptchaToken) {
+        show(captchaErr);
+        return;
+      }
       const endpoint = cfg.LEADS_ENDPOINT;
 
       // If endpoint isn't configured yet, go straight to mailto fallback
@@ -146,6 +160,7 @@
         if (res.ok) {
           show(okMsg);
           form.reset();
+          if (typeof grecaptcha !== 'undefined' && grecaptcha.reset) grecaptcha.reset();
         } else {
           throw new Error('HTTP ' + res.status);
         }
