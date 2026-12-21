@@ -234,8 +234,14 @@
     const scrolled = Math.max(0, Math.min(total, -rect.top));
     const progress = total > 0 ? scrolled / total : 0;
 
-    const stageW = window.innerWidth || document.documentElement.clientWidth;
-    const maxTranslate = Math.max(0, row.scrollWidth - stageW);
+    // clientWidth excludes the vertical scrollbar, so the last card stops
+    // at the content edge instead of behind the scrollbar gutter.
+    // scrollWidth skips padding-right when flex children overflow (Chrome
+    // behaviour), so add it back — otherwise the last card hugs the viewport
+    // edge instead of matching the gutter on the left.
+    const stageW = document.documentElement.clientWidth || window.innerWidth;
+    const padR = parseFloat(getComputedStyle(row).paddingRight) || 0;
+    const maxTranslate = Math.max(0, row.scrollWidth + padR - stageW);
     row.style.transform = 'translate3d(' + (-maxTranslate * progress) + 'px, 0, 0)';
 
     if (fill) fill.style.width = (progress * 100) + '%';

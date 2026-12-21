@@ -1484,3 +1484,8 @@ p{ margin: 0; }
   margin-top: 6px; line-height: 1.5;
 }
 .cta__recaptcha-note a{ color: var(--mute); text-decoration: underline; }
+
+/* Hide the floating reCAPTCHA badge — the text disclosure under the submit
+   button ("ปกป้องโดย reCAPTCHA · Privacy · Terms") satisfies Google's
+   attribution requirement, so the badge itself can be hidden. */
+.grecaptcha-badge{ visibility: hidden !important; }
