@@ -530,6 +530,7 @@
       <header class="roi__head">
         <span class="kicker">ลองคำนวณคืนทุน</span>
         <h3>ปรับจำนวนรถ/วัน — <span class="accent">ดูผลตอบแทนทันที</span></h3>
+        <button type="button" class="roi__reset" id="roiReset" title="คืนค่าเริ่มต้น">↺ รีเซ็ต</button>
       </header>
 
       <div class="roi__grid">
@@ -541,6 +542,7 @@
             </div>
             <input type="range" id="roiCars" min="10" max="80" value="40" step="1">
             <div class="roi__scale"><small>10</small><small>80</small></div>
+            <div class="roi__hint">≈ <strong id="roiCarsPerHour">1.7</strong> คัน/ชม. (เปิด 24 ชม.) · เครื่องรับได้สูงสุด <strong>20 คัน/ชม.</strong></div>
           </label>
 
           <label class="roi__field">
@@ -548,19 +550,41 @@
               <span>ราคาเฉลี่ย/ครั้ง</span>
               <output class="roi__out">฿<strong id="roiPriceOut">99</strong></output>
             </div>
-            <input type="range" id="roiPrice" min="69" max="159" value="99" step="10">
-            <div class="roi__scale"><small>฿69 Flash</small><small>฿159 Hyper</small></div>
+            <input type="range" id="roiPrice" min="69" max="159" value="99" step="30" list="roiPriceTicks">
+            <datalist id="roiPriceTicks">
+              <option value="69"></option>
+              <option value="99"></option>
+              <option value="129"></option>
+              <option value="159"></option>
+            </datalist>
+            <div class="roi__scale roi__scale--4">
+              <small>฿69<br><em>Flash</em></small>
+              <small>฿99<br><em>Clean</em></small>
+              <small>฿129<br><em>Premium</em></small>
+              <small>฿159<br><em>Hyper</em></small>
+            </div>
           </label>
 
           <div class="roi__assume">
             <strong>สมมติฐานค่าใช้จ่าย/เดือน ~฿32,500</strong>
-            <ul>
-              <li>ค่าเช่าที่ 12,000</li>
-              <li>ค่าน้ำ 3,500 · ค่าไฟ 8,000</li>
-              <li>ค่าน้ำยา 4,000</li>
-              <li>ค่าบำรุงรักษา (TSI) 3,500</li>
-              <li>เบ็ดเตล็ด 1,500</li>
-            </ul>
+            <div class="roi__assume-grid">
+              <div class="roi__assume-col">
+                <h5 class="roi__assume-head">ต้นทุนคงที่ · ฿15,500</h5>
+                <ul>
+                  <li>ค่าเช่าที่ <span>12,000</span></li>
+                  <li>T-REX Worry Free <span>3,500</span></li>
+                </ul>
+              </div>
+              <div class="roi__assume-col">
+                <h5 class="roi__assume-head">ต้นทุนผันแปร · ฿17,000</h5>
+                <ul>
+                  <li>ค่าน้ำ <span>3,500</span></li>
+                  <li>ค่าไฟ <span>8,000</span></li>
+                  <li>ค่าน้ำยา <span>4,000</span></li>
+                  <li>อื่น ๆ <span>1,500</span></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -571,7 +595,7 @@
             <span>= <span id="roiCars2">40</span> คัน × ฿<span id="roiPrice2">99</span> × 30 วัน</span>
           </div>
           <div class="roi__card">
-            <small>กำไรก่อนหัก (EBITDA)</small>
+            <small>EBITDA <span class="roi__card-sub">(กำไรก่อนหักภาษี ดอกเบี้ย และค่าเสื่อม)</span></small>
             <strong class="roi__big roi__big--pos" id="roiEbitda">฿84,800</strong>
             <span>/เดือน · หลังหัก OPEX</span>
           </div>

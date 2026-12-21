@@ -272,6 +272,10 @@
     return '~' + y.toFixed(1).replace(/\.0$/, '') + ' ปี';
   }
 
+  const CARS_DEFAULT = carsIn.value;
+  const PRICE_DEFAULT = priceIn.value;
+  const cph = n => (n / 24).toFixed(1).replace(/\.0$/, '');
+
   function render(){
     const cars = +carsIn.value;
     const price = +priceIn.value;
@@ -286,6 +290,8 @@
     document.getElementById('roiRevenue').textContent = fmt(revenue);
     document.getElementById('roiEbitda').textContent = fmt(ebitda);
     document.getElementById('roiPayback').textContent = yrs(payback);
+    const cphEl = document.getElementById('roiCarsPerHour');
+    if (cphEl) cphEl.textContent = cph(cars);
 
     // paint slider fill
     [carsIn, priceIn].forEach(el => {
@@ -295,5 +301,14 @@
   }
   carsIn.addEventListener('input', render);
   priceIn.addEventListener('input', render);
+
+  const resetBtn = document.getElementById('roiReset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      carsIn.value = CARS_DEFAULT;
+      priceIn.value = PRICE_DEFAULT;
+      render();
+    });
+  }
   render();
 })();

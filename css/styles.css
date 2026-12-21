@@ -1489,3 +1489,70 @@ p{ margin: 0; }
    button ("ปกป้องโดย reCAPTCHA · Privacy · Terms") satisfies Google's
    attribution requirement, so the badge itself can be hidden. */
 .grecaptcha-badge{ visibility: hidden !important; }
+
+/* ---- ROI calculator refinements ---- */
+.roi__head{ position: relative; }
+.roi__reset{
+  position: absolute; top: 0; right: 0;
+  background: #fff; border: 1.5px solid var(--line); color: var(--carbon);
+  padding: 8px 14px; border-radius: 999px;
+  font: 700 12px var(--f-head); cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.roi__reset:hover{ border-color: var(--orange); background: #fff7f0; }
+.roi__hint{
+  margin-top: 8px; font-size: 12px; color: var(--mute);
+}
+.roi__hint strong{ color: var(--carbon); }
+.roi__scale--4{
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.roi__scale--4 small{
+  text-align: center;
+  line-height: 1.2;
+}
+.roi__scale--4 small em{
+  font-style: normal; font-size: 10px; color: var(--mute);
+  letter-spacing: .3px;
+}
+.roi__assume-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+.roi__assume-col{
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.roi__assume-head{
+  margin: 0 0 6px;
+  font: 800 11px var(--f-head);
+  color: var(--carbon);
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+.roi__assume-col ul{
+  list-style: none; padding: 0; margin: 0;
+  font-size: 12px; color: var(--ink);
+}
+.roi__assume-col li{
+  display: flex; justify-content: space-between;
+  padding: 3px 0;
+}
+.roi__assume-col li span{
+  font-variant-numeric: tabular-nums;
+  color: var(--carbon); font-weight: 700;
+}
+.roi__card-sub{
+  display: block; font-size: 10px; color: var(--mute);
+  font-weight: 400; margin-top: 1px; letter-spacing: 0;
+}
+@media (max-width: 640px){
+  .roi__reset{ font-size: 11px; padding: 6px 12px; }
+  .roi__assume-grid{ grid-template-columns: 1fr; }
+}
