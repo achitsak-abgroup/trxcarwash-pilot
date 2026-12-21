@@ -1632,3 +1632,19 @@ p{ margin: 0; }
   border-radius: 6px;
   font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.6;
 }
+
+/* AB Group logo heading */
+.group__title{
+  display: inline-flex; align-items: center; gap: 16px;
+  flex-wrap: wrap; justify-content: center;
+}
+.group__logo{
+  height: 54px; width: auto;
+  background: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+@media (max-width: 640px){
+  .group__logo{ height: 40px; padding: 8px 12px; }
+}
