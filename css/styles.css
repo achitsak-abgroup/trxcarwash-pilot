@@ -1613,18 +1613,16 @@ p{ margin: 0; }
   background: rgba(255,146,63,0.08);
 }
 .group-chip__logo{
-  max-height: 44px; max-width: 160px;
+  max-height: 44px; max-width: 170px;
   object-fit: contain;
   align-self: center; justify-self: start;
-  filter: brightness(1.05);
-}
-/* Logos designed for light backgrounds need to be shown on a light chip */
-.group-chip__logo--invert{
   background: #fff;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-radius: 6px;
-  max-height: 36px;
-  filter: none;
+}
+/* Logos whose original art is WHITE need to be inverted to show on the white chip */
+.group-chip__logo--white{
+  filter: invert(1) brightness(0.2) contrast(2);
 }
 .group-chip__name{
   font: 800 13px var(--f-head);
