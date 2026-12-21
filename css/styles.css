@@ -1559,16 +1559,9 @@ p{ margin: 0; }
 
 /* ---- AB Group section (compact marquee) ---- */
 .group{
-  background: linear-gradient(180deg, #1C1A1A 0%, #2A2525 100%);
-  color: #fff;
-  padding-top: 64px; padding-bottom: 56px;
+  background: #fafaf7;
+  padding-top: 56px; padding-bottom: 48px;
 }
-.section__header--dark{ color: #fff; }
-.section__header--dark .kicker{
-  background: rgba(255,146,63,0.15); color: var(--orange);
-}
-.section__header--dark h2{ color: #fff; }
-.section__header--dark p{ color: rgba(255,255,255,0.75); }
 .section__header--compact{ margin-bottom: 28px; }
 .section__header--compact h2{ font-size: clamp(22px, 2.4vw, 32px); }
 
@@ -1602,45 +1595,39 @@ p{ margin: 0; }
   grid-template-rows: 56px auto auto;
   gap: 6px;
   padding: 16px 18px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: #fff;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   text-decoration: none; color: inherit;
-  transition: border-color .2s, background .2s;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
 }
 .group-chip:hover{
   border-color: var(--orange);
-  background: rgba(255,146,63,0.08);
+  box-shadow: 0 6px 18px rgba(28,26,26,0.08);
+  transform: translateY(-2px);
 }
 .group-chip__logo{
   max-height: 44px; max-width: 170px;
   object-fit: contain;
   align-self: center; justify-self: start;
-  background: #fff;
-  padding: 6px 12px;
-  border-radius: 6px;
-}
-/* Logos whose original art is WHITE need to be inverted to show on the white chip */
-.group-chip__logo--white{
-  filter: invert(1) brightness(0.2) contrast(2);
 }
 .group-chip__name{
   font: 800 13px var(--f-head);
-  color: #fff;
+  color: var(--carbon);
   line-height: 1.25;
 }
 .group-chip__biz{
   font-size: 12px;
-  color: rgba(255,255,255,0.65);
+  color: var(--mute);
   line-height: 1.4;
 }
 
 .group__note{
   margin-top: 28px;
   text-align: center;
-  font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6;
+  font-size: 13px; color: var(--mute); line-height: 1.6;
 }
-.group__note strong{ color: #fff; font-weight: 700; }
+.group__note strong{ color: var(--carbon); font-weight: 700; }
 
 @media (max-width: 640px){
   .group-chip{ width: 220px; padding: 12px 14px; }
@@ -1650,16 +1637,12 @@ p{ margin: 0; }
 
 /* AB Group logo heading */
 .group__title{
-  display: inline-flex; align-items: center; gap: 16px;
+  display: inline-flex; align-items: center; gap: 14px;
   flex-wrap: wrap; justify-content: center;
 }
 .group__logo{
-  height: 54px; width: auto;
-  background: #fff;
-  padding: 10px 16px;
-  border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  height: 44px; width: auto;
 }
 @media (max-width: 640px){
-  .group__logo{ height: 40px; padding: 8px 12px; }
+  .group__logo{ height: 34px; }
 }
