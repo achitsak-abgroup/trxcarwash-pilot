@@ -1557,92 +1557,92 @@ p{ margin: 0; }
   .roi__assume-grid{ grid-template-columns: 1fr; }
 }
 
-/* ---- AB Group section (compact marquee) ---- */
-.group{
-  background: #fafaf7;
-  padding-top: 56px; padding-bottom: 48px;
-}
-.section__header--compact{ margin-bottom: 28px; }
-.section__header--compact h2{ font-size: clamp(22px, 2.4vw, 32px); }
-
-/* Marquee strip */
-.group__marquee{
-  overflow: hidden;
-  margin: 0 calc(-1 * var(--gutter));
-  padding: 8px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.group__track{
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  animation: group-marquee 36s linear infinite;
-}
-.group__marquee:hover .group__track{ animation-play-state: paused; }
-@keyframes group-marquee{
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce){
-  .group__track{ animation: none; }
-}
-
-.group-chip{
-  flex: 0 0 auto;
-  width: 260px;
-  display: grid;
-  grid-template-rows: 56px auto auto;
-  gap: 6px;
-  padding: 16px 18px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  text-decoration: none; color: inherit;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
-}
-.group-chip:hover{
-  border-color: var(--orange);
-  box-shadow: 0 6px 18px rgba(28,26,26,0.08);
-  transform: translateY(-2px);
-}
-.group-chip__logo{
-  max-height: 44px; max-width: 170px;
-  object-fit: contain;
-  align-self: center; justify-self: start;
-}
-.group-chip__name{
-  font: 800 13px var(--f-head);
-  color: var(--carbon);
-  line-height: 1.25;
-}
-.group-chip__biz{
-  font-size: 12px;
-  color: var(--mute);
-  line-height: 1.4;
-}
-
-.group__note{
-  margin-top: 28px;
-  text-align: center;
-  font-size: 13px; color: var(--mute); line-height: 1.6;
-}
-.group__note strong{ color: var(--carbon); font-weight: 700; }
-
-@media (max-width: 640px){
-  .group-chip{ width: 220px; padding: 12px 14px; }
-  .group-chip__logo{ max-height: 36px; max-width: 140px; }
-  .group__track{ animation-duration: 28s; }
-}
-
-/* AB Group logo heading */
+/* ---- AB Group section (Why T-REX card style) ---- */
+.group{ background: #fafaf7; }
 .group__title{
   display: inline-flex; align-items: center; gap: 14px;
   flex-wrap: wrap; justify-content: center;
 }
-.group__logo{
-  height: 44px; width: auto;
+.group__logo{ height: 44px; width: auto; }
+@media (max-width: 640px){ .group__logo{ height: 34px; } }
+
+.group__grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 32px;
 }
-@media (max-width: 640px){
-  .group__logo{ height: 34px; }
+@media (max-width: 1024px){ .group__grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px){  .group__grid{ grid-template-columns: 1fr; } }
+
+.group-card{
+  display: flex; flex-direction: column;
+  background: #fff;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  text-decoration: none; color: inherit;
+  transition: transform .2s, box-shadow .2s;
 }
+.group-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(28,26,26,0.12);
+}
+.group-card__media{
+  position: relative;
+  aspect-ratio: 4/3;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+}
+.group-card__chip{
+  position: absolute; top: 14px; left: 14px; z-index: 3;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(6px);
+  padding: 6px 12px; border-radius: 999px;
+  font: 800 10px var(--f-head);
+  color: var(--carbon);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.group-card__logo-wrap{
+  background: #fff;
+  padding: 18px 22px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  width: 80%; max-width: 220px; height: 62%; max-height: 110px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.group-card__logo-wrap img{
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+}
+.group-card__body{
+  padding: 18px 20px 22px;
+  display: flex; flex-direction: column; gap: 6px; flex: 1;
+}
+.group-card__body h3{
+  margin: 0; font: 800 17px var(--f-head);
+  color: var(--carbon); line-height: 1.25;
+}
+.group-card__body p{
+  margin: 0; font-size: 13px; color: var(--mute);
+  line-height: 1.55; flex: 1;
+}
+.group-card__link{
+  margin-top: 10px; font: 700 12px var(--f-head);
+  color: var(--orange);
+}
+
+
+
+/* Pillars inside Machine section — one-row cards */
+.machine__pillars{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+.machine__pillars .pillar--featured{ grid-column: auto; }
+@media (max-width: 1100px){ .machine__pillars{ grid-template-columns: repeat(3, 1fr); } .machine__pillars .pillar--featured{ grid-column: 1 / -1; background: var(--orange); } }
+@media (max-width: 720px){  .machine__pillars{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px){  .machine__pillars{ grid-template-columns: 1fr; } }
