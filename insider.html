@@ -1071,130 +1071,165 @@
       <h2>คาร์แวช 3 โมเดล · <span class="accent">ตัดสินด้วยระยะเวลาคืนทุน</span></h2>
       <p>ข้อมูลภาคสนามจริงจากทีม T-REX เปรียบเทียบ ร้านล้างมือ · Hybrid · และเครื่องอัตโนมัติ 100%</p>
     </header>
-    <div class="compare__grid">
+    <!-- Single compare card · 3 column table with infographic headers -->
+    <article class="compare-card">
+      <p class="compare-card__hint" aria-hidden="true">เลื่อนตารางซ้าย-ขวาเพื่อดูครบทุกคอลัมน์</p>
+      <div class="compare-card__scroll" role="region" aria-label="ตารางเปรียบเทียบ 3 โมเดล" tabindex="0">
+        <table class="compare-table">
+          <caption class="sr-only">เปรียบเทียบคาร์แวช 3 โมเดล</caption>
+          <colgroup>
+            <col class="compare-table__col-label">
+            <col>
+            <col>
+            <col class="compare-table__col-featured">
+          </colgroup>
 
-      <!-- Model 1: Manned 100% -->
-      <article class="compare-col">
-        <header class="compare-col__head">
-          <span class="compare-col__badge">โมเดล 1</span>
-          <h3>คน 100%</h3>
-          <p>ร้านล้างมือ · Full-service manned</p>
-        </header>
-        <dl class="compare-col__stats">
-          <div class="compare-stat">
-            <dt>เวลาต่อคัน</dt>
-            <dd><strong>10 - 15 นาที</strong><small>สำรวจ QuickWash: 5.25 คัน/ชม. ช่วงพีค</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>จำนวนพนักงาน</dt>
-            <dd><strong>3 - 5 คน</strong><small>สำรวจ QuickWash: 3-4 คน parallelize pipeline</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>พื้นที่ที่ต้องใช้</dt>
-            <dd><strong>100 - 200 ตร.ม.</strong><small>ประมาณการจากทำเลทั่วไป</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>เวลาเปิดบริการ</dt>
-            <dd><strong>8 - 10 ชม./วัน</strong><small>ขึ้นกับกะงานพนักงาน</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>เงินลงทุนตั้งต้น</dt>
-            <dd><strong>฿300K - ฿800K</strong><small>สมมติฐาน: อุปกรณ์ล้างมือ + งานพื้นฐาน</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>ต้นทุนแรงงาน/เดือน</dt>
-            <dd><strong>฿45K - ฿75K</strong><small>3-5 คน × ~฿15K (Labor = 45-55% ของต้นทุน · ICA)</small></dd>
-          </div>
-        </dl>
-        <footer class="compare-col__payback">
-          <span class="compare-col__payback-label">ระยะเวลาคืนทุน</span>
-          <strong>2 - 3 ปี</strong>
-          <small>สมมติฐาน · ทำเลดี รายได้สม่ำเสมอ</small>
-        </footer>
-      </article>
+          <thead>
+            <tr>
+              <th scope="col" class="compare-table__row-head" aria-label="รายการ"></th>
 
-      <!-- Model 2: Hybrid -->
-      <article class="compare-col">
-        <header class="compare-col__head">
-          <span class="compare-col__badge">โมเดล 2</span>
-          <h3>เครื่อง + คน</h3>
-          <p>Hybrid · เครื่องหลัก + พนักงานช่วย</p>
-        </header>
-        <dl class="compare-col__stats">
-          <div class="compare-stat">
-            <dt>เวลาต่อคัน</dt>
-            <dd><strong>5 - 8 นาที</strong><small>ประมาณการอุตสาหกรรม</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>จำนวนพนักงาน</dt>
-            <dd><strong>1 - 2 คน</strong><small>ช่วยเป่า เช็ค และ upsell</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>พื้นที่ที่ต้องใช้</dt>
-            <dd><strong>80 - 150 ตร.ม.</strong><small>ประมาณการ</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>เวลาเปิดบริการ</dt>
-            <dd><strong>10 - 16 ชม./วัน</strong><small>ขึ้นกับกะงานพนักงาน</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>เงินลงทุนตั้งต้น</dt>
-            <dd><strong>฿1.0M - ฿2.5M</strong><small>สมมติฐาน: เครื่องพื้นฐาน + อุปกรณ์</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>ต้นทุนแรงงาน/เดือน</dt>
-            <dd><strong>฿15K - ฿30K</strong><small>1-2 คน × ~฿15K</small></dd>
-          </div>
-        </dl>
-        <footer class="compare-col__payback">
-          <span class="compare-col__payback-label">ระยะเวลาคืนทุน</span>
-          <strong>3 - 4 ปี</strong>
-          <small>สมมติฐาน · อ้างอิงอุตสาหกรรม</small>
-        </footer>
-      </article>
+              <!-- Model 1: Manned 100% -->
+              <th scope="col" class="compare-table__model">
+                <div class="compare-model">
+                  <figure class="compare-model__fig" aria-hidden="true">
+                    <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="10" y1="82" x2="150" y2="82" stroke-width="1.4" opacity="0.35"/>
+                      <!-- Car -->
+                      <path d="M 55 78 L 60 65 Q 62 60 68 60 L 92 60 Q 98 60 100 65 L 105 78"/>
+                      <line x1="55" y1="78" x2="105" y2="78"/>
+                      <path d="M 68 62 L 72 55 L 88 55 L 92 62" stroke-width="1.6" opacity="0.5"/>
+                      <circle cx="65" cy="80" r="3.2" fill="currentColor"/>
+                      <circle cx="95" cy="80" r="3.2" fill="currentColor"/>
+                      <!-- 3 people -->
+                      <circle cx="22" cy="54" r="4"/>
+                      <path d="M 22 58 L 22 71 M 22 62 L 16 69 M 22 62 L 28 69 M 22 71 L 18 82 M 22 71 L 26 82"/>
+                      <circle cx="138" cy="54" r="4"/>
+                      <path d="M 138 58 L 138 71 M 138 62 L 132 69 M 138 62 L 144 69 M 138 71 L 134 82 M 138 71 L 142 82"/>
+                      <circle cx="80" cy="34" r="3.5"/>
+                      <path d="M 80 37.5 L 80 48 M 80 41 L 75 47 M 80 41 L 85 47"/>
+                      <!-- Hose / bucket -->
+                      <path d="M 13 76 Q 20 72 24 70" stroke-width="1.5" opacity="0.5"/>
+                      <circle cx="12" cy="78" r="2" fill="currentColor" opacity="0.5"/>
+                    </svg>
+                  </figure>
+                  <span class="compare-model__badge">โมเดล 1</span>
+                  <h3>คน 100%</h3>
+                  <p>ร้านล้างมือ · Full-service</p>
+                </div>
+              </th>
 
-      <!-- Model 3: T-REX Unmanned 100% (FEATURED) -->
-      <article class="compare-col compare-col--featured">
-        <span class="compare-col__flag">T-REX</span>
-        <header class="compare-col__head">
-          <span class="compare-col__badge">โมเดล 3</span>
-          <h3>เครื่อง 100%</h3>
-          <p>Unmanned · ไม่ใช้พนักงาน</p>
-        </header>
-        <dl class="compare-col__stats">
-          <div class="compare-stat">
-            <dt>เวลาต่อคัน</dt>
-            <dd><strong>3 - 5 นาที</strong><small>สเปก T-REX TX535 · สำรวจ Lodon PTT: 3.8 คัน/ชม. peak</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>จำนวนพนักงาน</dt>
-            <dd><strong class="good">0 คน</strong><small>Self-service · ลูกค้าสแกน QR ล้างเอง</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>พื้นที่ที่ต้องใช้</dt>
-            <dd><strong class="good">65 - 110 ตร.ม.</strong><small>สเปก T-REX TX535</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>เวลาเปิดบริการ</dt>
-            <dd><strong class="good">24 ชม./วัน</strong><small>ไม่ต้องจ้างคนเฝ้า</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>เงินลงทุนตั้งต้น</dt>
-            <dd><strong>฿1.69M</strong><small>แพ็กเกจ T-REX Station (promo 10 สาขาแรก)</small></dd>
-          </div>
-          <div class="compare-stat">
-            <dt>ต้นทุนแรงงาน/เดือน</dt>
-            <dd><strong class="good">฿0</strong><small>ประหยัด ฿45K-฿75K เทียบโมเดล 1</small></dd>
-          </div>
-        </dl>
-        <footer class="compare-col__payback compare-col__payback--best">
-          <span class="compare-col__payback-label">ระยะเวลาคืนทุน</span>
-          <strong>~2 ปี</strong>
-          <small>ประมาณการ ROI calc · 40 คัน/วัน · ฿99 เฉลี่ย</small>
-        </footer>
-      </article>
+              <!-- Model 2: Hybrid -->
+              <th scope="col" class="compare-table__model">
+                <div class="compare-model">
+                  <figure class="compare-model__fig" aria-hidden="true">
+                    <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="10" y1="82" x2="150" y2="82" stroke-width="1.4" opacity="0.35"/>
+                      <!-- Tunnel arch -->
+                      <path d="M 40 82 L 40 32 L 115 32 L 115 82"/>
+                      <line x1="40" y1="44" x2="115" y2="44" stroke-width="1.5" opacity="0.5"/>
+                      <line x1="40" y1="56" x2="115" y2="56" stroke-width="1.5" opacity="0.5"/>
+                      <circle cx="77.5" cy="50" r="3.5" fill="currentColor" opacity="0.5"/>
+                      <!-- Car inside -->
+                      <path d="M 53 78 L 58 67 Q 60 62 66 62 L 90 62 Q 96 62 98 67 L 103 78"/>
+                      <line x1="53" y1="78" x2="103" y2="78"/>
+                      <path d="M 66 64 L 70 58 L 86 58 L 90 64" stroke-width="1.5" opacity="0.5"/>
+                      <circle cx="63" cy="80" r="2.8" fill="currentColor"/>
+                      <circle cx="93" cy="80" r="2.8" fill="currentColor"/>
+                      <!-- 1 person outside -->
+                      <circle cx="137" cy="54" r="4"/>
+                      <path d="M 137 58 L 137 71 M 137 62 L 131 69 M 137 62 L 143 69 M 137 71 L 133 82 M 137 71 L 141 82"/>
+                    </svg>
+                  </figure>
+                  <span class="compare-model__badge">โมเดล 2</span>
+                  <h3>เครื่อง + คน</h3>
+                  <p>Hybrid · เครื่องหลัก + พนักงานช่วย</p>
+                </div>
+              </th>
 
-    </div>
+              <!-- Model 3: T-REX Unmanned -->
+              <th scope="col" class="compare-table__model compare-table__model--featured">
+                <span class="compare-table__flag">T-REX</span>
+                <div class="compare-model">
+                  <figure class="compare-model__fig compare-model__fig--featured" aria-hidden="true">
+                    <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="8" y1="82" x2="152" y2="82" stroke-width="1.4" opacity="0.35"/>
+                      <!-- T-REX branded arch (bigger) -->
+                      <path d="M 24 82 L 24 26 L 136 26 L 136 82"/>
+                      <!-- Orange sign on top -->
+                      <rect x="50" y="10" width="60" height="14" rx="3" fill="#F64919" stroke="none"/>
+                      <circle cx="59" cy="17" r="1.5" fill="#fff" stroke="none"/>
+                      <circle cx="80" cy="17" r="1.5" fill="#fff" stroke="none"/>
+                      <circle cx="101" cy="17" r="1.5" fill="#fff" stroke="none"/>
+                      <!-- Rails / wash stages -->
+                      <line x1="24" y1="38" x2="136" y2="38" stroke-width="1.4" opacity="0.4"/>
+                      <line x1="24" y1="50" x2="136" y2="50" stroke-width="1.4" opacity="0.4"/>
+                      <!-- QR / sensor squares -->
+                      <rect x="29" y="42" width="7" height="7" rx="1" stroke-width="1.5" opacity="0.6"/>
+                      <rect x="124" y="42" width="7" height="7" rx="1" stroke-width="1.5" opacity="0.6"/>
+                      <!-- Car inside -->
+                      <path d="M 55 78 L 60 66 Q 62 61 68 61 L 92 61 Q 98 61 100 66 L 105 78"/>
+                      <line x1="55" y1="78" x2="105" y2="78"/>
+                      <path d="M 68 63 L 72 56 L 88 56 L 92 63" stroke-width="1.5" opacity="0.5"/>
+                      <circle cx="65" cy="80" r="3" fill="currentColor"/>
+                      <circle cx="95" cy="80" r="3" fill="currentColor"/>
+                      <!-- (No person) -->
+                    </svg>
+                  </figure>
+                  <span class="compare-model__badge">โมเดล 3</span>
+                  <h3>เครื่อง 100%</h3>
+                  <p>Unmanned · ไม่ใช้พนักงาน</p>
+                </div>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">เวลาต่อคัน</th>
+              <td data-label="คน 100%"><strong>10 - 15 นาที</strong><small>สำรวจ QuickWash · 5.25 คัน/ชม. พีค</small></td>
+              <td data-label="เครื่อง + คน"><strong>5 - 8 นาที</strong><small>ประมาณการอุตสาหกรรม</small></td>
+              <td data-label="เครื่อง 100%" class="compare-table__featured-cell"><strong class="good">3 - 5 นาที</strong><small>สเปก TX535 · สำรวจ Lodon PTT 3.8 คัน/ชม.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">จำนวนพนักงาน</th>
+              <td data-label="คน 100%"><strong>3 - 5 คน</strong><small>Full-service pipeline</small></td>
+              <td data-label="เครื่อง + คน"><strong>1 - 2 คน</strong><small>ช่วยเป่า เช็ค และ upsell</small></td>
+              <td data-label="เครื่อง 100%" class="compare-table__featured-cell"><strong class="good">0 คน</strong><small>Self-service · สแกน QR ล้างเอง</small></td>
+            </tr>
+            <tr>
+              <th scope="row">พื้นที่ที่ต้องใช้</th>
+              <td data-label="คน 100%"><strong>100 - 200 ตร.ม.</strong><small>ประมาณการทำเลทั่วไป</small></td>
+              <td data-label="เครื่อง + คน"><strong>80 - 150 ตร.ม.</strong><small>ประมาณการ</small></td>
+              <td data-label="เครื่อง 100%" class="compare-table__featured-cell"><strong class="good">65 - 110 ตร.ม.</strong><small>สเปก TX535</small></td>
+            </tr>
+            <tr>
+              <th scope="row">เวลาเปิดบริการ</th>
+              <td data-label="คน 100%"><strong>8 - 10 ชม./วัน</strong><small>ตามกะงาน</small></td>
+              <td data-label="เครื่อง + คน"><strong>10 - 16 ชม./วัน</strong><small>ตามกะงาน</small></td>
+              <td data-label="เครื่อง 100%" class="compare-table__featured-cell"><strong class="good">24 ชม./วัน</strong><small>ไม่ต้องจ้างคนเฝ้า</small></td>
+            </tr>
+            <tr>
+              <th scope="row">เงินลงทุนตั้งต้น</th>
+              <td data-label="คน 100%"><strong>฿300K - ฿800K</strong><small>อุปกรณ์ล้างมือ + งานพื้นฐาน</small></td>
+              <td data-label="เครื่อง + คน"><strong>฿1.0M - ฿2.5M</strong><small>เครื่องพื้นฐาน + อุปกรณ์</small></td>
+              <td data-label="เครื่อง 100%" class="compare-table__featured-cell"><strong>฿1.69M</strong><small>แพ็กเกจ T-REX Station (promo 10 สาขาแรก)</small></td>
+            </tr>
+            <tr>
+              <th scope="row">ต้นทุนแรงงาน/เดือน</th>
+              <td data-label="คน 100%"><strong>฿45K - ฿75K</strong><small>3-5 คน × ~฿15K · Labor 45-55% ของต้นทุน (ICA)</small></td>
+              <td data-label="เครื่อง + คน"><strong>฿15K - ฿30K</strong><small>1-2 คน × ~฿15K</small></td>
+              <td data-label="เครื่อง 100%" class="compare-table__featured-cell"><strong class="good">฿0</strong><small>ประหยัด ฿45K-฿75K เทียบโมเดล 1</small></td>
+            </tr>
+            <tr class="compare-table__payback-row">
+              <th scope="row">ระยะเวลาคืนทุน</th>
+              <td data-label="คน 100%"><span class="compare-payback"><strong>2 - 3 ปี</strong><small>สมมติฐาน</small></span></td>
+              <td data-label="เครื่อง + คน"><span class="compare-payback"><strong>3 - 4 ปี</strong><small>อ้างอิงอุตสาหกรรม</small></span></td>
+              <td data-label="เครื่อง 100%" class="compare-table__featured-cell"><span class="compare-payback compare-payback--best"><strong>~2 ปี</strong><small>ROI calc · 40 คัน/วัน · ฿99</small></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
 
     <!-- Data sources + disclaimer -->
     <aside class="compare__notes">
