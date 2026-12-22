@@ -1582,7 +1582,7 @@ body.paywall-open{ overflow: hidden; }
 /* DEV-TEST-BAR-REMOVE-BEFORE-PROD */
 .dev-bar{
   position: fixed;
-  bottom: 16px;
+  top: 88px;
   right: 16px;
   background: #fff;
   border: 2px dashed var(--orange);
@@ -1633,8 +1633,126 @@ body.paywall-open{ overflow: hidden; }
 }
 .dev-bar__close:hover{ color: var(--orange); }
 @media (max-width: 600px){
-  .dev-bar{ bottom: 8px; right: 8px; left: 8px; padding: 8px 10px; }
+  .dev-bar{ top: 76px; right: 8px; left: 8px; padding: 8px 10px; }
   .dev-bar__hint{ display: none; }
   .dev-bar__btn{ font-size: 11px; padding: 6px 10px; }
 }
 /* /DEV-TEST-BAR-REMOVE-BEFORE-PROD */
+
+/* =============================================================
+   Floating action buttons (download catalog, LINE, phone, social)
+   ============================================================= */
+.fab-cluster{
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+.fab{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--carbon);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(28,26,26,.22);
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .2s, transform .2s, box-shadow .2s, width .25s, padding .25s;
+  overflow: hidden;
+}
+.fab svg{ width: 24px; height: 24px; flex: none; }
+.fab__label{
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width .25s, opacity .25s, margin-left .25s;
+}
+.fab:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(28,26,26,.28);
+  background: var(--orange);
+  padding: 0 20px 0 16px;
+  gap: 10px;
+}
+.fab:hover .fab__label{
+  max-width: 220px;
+  opacity: 1;
+  margin-left: 8px;
+}
+.fab:focus-visible{ outline: 3px solid var(--sun); outline-offset: 3px; }
+
+/* Variants */
+.fab--line{ background: #06C755; }
+.fab--phone{ background: #0EA5E9; }
+.fab--fb{ background: #1877F2; }
+.fab--line:hover,
+.fab--phone:hover,
+.fab--fb:hover{ background: var(--orange); }
+
+@media (max-width: 720px){
+  .fab-cluster{ bottom: 16px; right: 16px; gap: 10px; }
+  .fab{ width: 50px; height: 50px; }
+  .fab svg{ width: 22px; height: 22px; }
+  .fab:hover{ padding: 0 16px 0 14px; }
+  .fab:hover .fab__label{ max-width: 180px; font-size: 12px; }
+}
+
+/* =============================================================
+   Print — Save as PDF (Catalog)
+   ============================================================= */
+@media print{
+  /* Hide interactive / floating UI */
+  .fab-cluster,
+  .dev-bar,
+  .paywall,
+  .paywall-trigger,
+  .nav,
+  #paywallSentinel,
+  .cta__hp,
+  .nav__toggle,
+  .nav__cta{
+    display: none !important;
+  }
+
+  /* Always include secret zone if unlocked (user unhides it via JS) */
+  #secretZone:not([hidden]){ display: block !important; }
+
+  /* Reset heavy backgrounds for ink-saving printing */
+  body{ background: #fff !important; color: #1C1A1A !important; }
+
+  /* Avoid breaking cards in half */
+  .compare-card,
+  .tier-card,
+  .support-pillar,
+  .mkt-card,
+  .persona-card,
+  .roadmap-step,
+  .feasibility__kpi-card,
+  .feasibility__chart,
+  .cost__item{
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Links show URL in brackets */
+  a[href^="http"]::after{ content: " (" attr(href) ")"; font-size: 10px; color: #888; }
+
+  /* Section padding shrinks for print efficiency */
+  .section{ padding: 24px 0 !important; }
+  .hero{ padding: 32px 0 !important; }
+}

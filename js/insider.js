@@ -230,6 +230,19 @@
 })(); // DEV-TEST-BAR-REMOVE-BEFORE-PROD
 
 /* =============================================================
+   Download Catalog · print → save as PDF
+   ============================================================= */
+(function () {
+  const btn = document.getElementById('downloadCatalogBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    // Reveal secret zone for the print, if unlocked, so catalog is complete.
+    // (If not unlocked, it stays hidden and user gets the free portion only.)
+    window.print();
+  });
+})();
+
+/* =============================================================
    Feasibility detailed calculator (secret #1)
    Inputs: รถ/วัน (wd/we) + ปัจจัยฤดูกาล + ราคา + ต้นทุนคงที่
    Fixed assumptions: เปิด 24 ชม. 365 วัน · ต้นทุนผันแปร ฿18/คัน · ลงทุน ฿1.69M
