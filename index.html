@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Itim&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261222b">
-<link rel="stylesheet" href="css/insider.css?v=20261222b">
+<link rel="stylesheet" href="css/styles.css?v=20261222c">
+<link rel="stylesheet" href="css/insider.css?v=20261222c">
 <style>
 /* Photographic artwork for Why T-REX cards. Keep the existing text, chip and rail behavior. */
 .why-card__media--photo{
@@ -2077,13 +2077,59 @@
 <!-- ============ PAYWALL TRIGGER (end of free content) ============ -->
 <section class="paywall-trigger" id="paywallTrigger">
   <div class="container paywall-trigger__inner">
-    <span class="paywall-trigger__badge">เนื้อหาเจาะลึก</span>
-    <h2>มีอีก <span class="accent">5 บทวิเคราะห์</span> ที่สงวนไว้</h2>
-    <p>Feasibility ระดับละเอียด · ประเมินจำนวนรถผ่าน · Customer Persona · เทคนิค T-REX Promotor · เครื่องมือการตลาดขั้นสูง</p>
+    <span class="paywall-trigger__badge">เนื้อหาสำหรับผู้สนใจลงทุน · สงวนสิทธิ์</span>
+    <h2>มีอีก <span class="accent">5 บทวิเคราะห์เจาะลึก</span><br>ที่คุณต้องเห็นก่อนตัดสินใจลงทุน</h2>
+    <p class="paywall-trigger__sub">ลงทะเบียนครั้งเดียว · ดูได้ตลอด · ทีมติดต่อกลับเฉพาะคนที่พร้อมคุย</p>
+
+    <ul class="paywall-trigger__benefits">
+      <li>
+        <span class="paywall-trigger__num">01</span>
+        <div>
+          <strong>Feasibility ระดับละเอียด แบบปรับตัวแปรได้</strong>
+          <span>ใส่จำนวนรถ ชั่วโมงเปิด ราคาต่อครั้ง ของทำเลคุณเอง · เห็น Payback / IRR / กราฟ Cash Flow 10 ปี ทันที</span>
+        </div>
+      </li>
+      <li>
+        <span class="paywall-trigger__num">02</span>
+        <div>
+          <strong>ประเมินจำนวนรถผ่านทำเลที่คุณสนใจ</strong>
+          <span>วางลิงก์ Google Maps หรือพิกัด · ทีมวิเคราะห์และส่งผลกลับให้ภายใน 24 ชั่วโมง</span>
+        </div>
+      </li>
+      <li>
+        <span class="paywall-trigger__num">03</span>
+        <div>
+          <strong>Customer Persona 4 กลุ่มลูกค้าหลัก</strong>
+          <span>พฤติกรรม ความต้องการ และจุดตัดสินใจ · เอาไปวางแผนคอนเทนต์และโปรโมชันในพื้นที่</span>
+        </div>
+      </li>
+      <li>
+        <span class="paywall-trigger__num">04</span>
+        <div>
+          <strong>สูตรลับ T-REX Promotor · ROI 2.5-3×</strong>
+          <span>วิธีใช้คนหน้าร้าน 7 วันแรกเร่งคืนทุน · ตารางเวลา · KPI · ค่าใช้จ่ายจริง</span>
+        </div>
+      </li>
+      <li>
+        <span class="paywall-trigger__num">05</span>
+        <div>
+          <strong>เครื่องมือการตลาดขั้นสูง 5 รายการ</strong>
+          <span>e-Voucher · Unlimited Membership · Coupon Code · Master Campaign · Content Marketing</span>
+        </div>
+      </li>
+    </ul>
+
+    <ul class="paywall-trigger__trust">
+      <li>กรอกครั้งเดียว 30 วินาที</li>
+      <li>ฟรีทั้งหมด</li>
+      <li>ไม่มี spam ไม่ต้องยืนยันอีเมล</li>
+    </ul>
+
     <button type="button" class="btn btn--lg paywall-trigger__btn" id="paywallOpenBtn">
-      กรอกฟอร์มเพื่อปลดล็อก
+      ปลดล็อกทั้ง 5 บทเลย
       <svg class="btn__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
+    <p class="paywall-trigger__micro">กดปุ่มเดียว ดูเนื้อหาต่อได้ทันที · ไม่ต้องรออีเมลยืนยัน</p>
   </div>
 </section>
 
@@ -2267,78 +2313,123 @@
         <p>Insight จากการสำรวจตลาดจริงและ global study</p>
       </header>
       <div class="persona__grid">
+
         <article class="persona-card">
-          <div class="persona-card__avatar">ส</div>
           <header class="persona-card__head">
-            <h4>คุณสุภา</h4>
-            <small>38 ปี · พนักงานบริษัท · คุณแม่ลูก 2</small>
-            <span class="persona-card__tag">Values Convenience</span>
+            <div class="persona-card__avatar">ส</div>
+            <div class="persona-card__meta">
+              <h4>คุณสุภา</h4>
+              <small>38 ปี · พนักงานบริษัท · คุณแม่ลูก 2</small>
+              <span class="persona-card__tag">Values Convenience</span>
+            </div>
           </header>
-          <div class="persona-card__body">
-            <dl>
-              <dt>พฤติกรรม</dt>
-              <dd>ทำงานเต็มวัน · มีเวลาน้อย · รถเริ่มสกปรกเสาร์-อาทิตย์</dd>
-              <dt>ความต้องการ</dt>
-              <dd>ล้างได้ไว · ไม่ต้องรอ · เข้า-ออกสะดวกตอนเติมน้ำมัน</dd>
-              <dt>จุดตัดสินใจ</dt>
-              <dd>เห็น T-REX ที่ปั๊มระหว่างเติมน้ำมัน · ล้างเสร็จใน 3 นาที</dd>
-            </dl>
+          <blockquote class="persona-card__quote">
+            "ไม่มีเวลา แค่ล้างให้สะอาดไว ระหว่างเติมน้ำมันก็จบ"
+          </blockquote>
+          <div class="persona-card__traits">
+            <div class="trait"><span class="trait__label">ความสะดวก</span><div class="trait__bar"><div class="trait__fill" style="width:90%"></div></div><span class="trait__value">90</span></div>
+            <div class="trait"><span class="trait__label">เร่งรีบ</span><div class="trait__bar"><div class="trait__fill" style="width:85%"></div></div><span class="trait__value">85</span></div>
+            <div class="trait"><span class="trait__label">ใส่ใจราคา</span><div class="trait__bar"><div class="trait__fill" style="width:55%"></div></div><span class="trait__value">55</span></div>
+            <div class="trait"><span class="trait__label">รักเทคโนโลยี</span><div class="trait__bar"><div class="trait__fill" style="width:30%"></div></div><span class="trait__value">30</span></div>
           </div>
+          <ul class="persona-card__chips">
+            <li>Honda City</li>
+            <li>ครอบครัว</li>
+            <li>ปริมณฑล</li>
+          </ul>
+          <footer class="persona-card__trigger">
+            <span class="persona-card__trigger-label">จุดตัดสินใจ</span>
+            <strong>เห็น T-REX ที่ปั๊ม ระหว่างเติมน้ำมัน · ล้างเสร็จใน 3 นาที</strong>
+          </footer>
         </article>
+
+        <article class="persona-card persona-card--premium">
+          <header class="persona-card__head">
+            <div class="persona-card__avatar">อ</div>
+            <div class="persona-card__meta">
+              <h4>คุณเอก</h4>
+              <small>45 ปี · เจ้าของกิจการ · BMW Series 5</small>
+              <span class="persona-card__tag">Urban Car Owner</span>
+            </div>
+          </header>
+          <blockquote class="persona-card__quote">
+            "รถผมแพง ไม่ไว้ใจร้านล้างมือ กลัวรอยขีด"
+          </blockquote>
+          <div class="persona-card__traits">
+            <div class="trait"><span class="trait__label">ความสะดวก</span><div class="trait__bar"><div class="trait__fill" style="width:65%"></div></div><span class="trait__value">65</span></div>
+            <div class="trait"><span class="trait__label">เร่งรีบ</span><div class="trait__bar"><div class="trait__fill" style="width:50%"></div></div><span class="trait__value">50</span></div>
+            <div class="trait"><span class="trait__label">ใส่ใจราคา</span><div class="trait__bar"><div class="trait__fill" style="width:20%"></div></div><span class="trait__value">20</span></div>
+            <div class="trait"><span class="trait__label">รักเทคโนโลยี</span><div class="trait__bar"><div class="trait__fill" style="width:55%"></div></div><span class="trait__value">55</span></div>
+          </div>
+          <ul class="persona-card__chips">
+            <li>BMW Series 5</li>
+            <li>CEO</li>
+            <li>ใส่ใจภาพลักษณ์</li>
+          </ul>
+          <footer class="persona-card__trigger">
+            <span class="persona-card__trigger-label">จุดตัดสินใจ</span>
+            <strong>EVA CottonBrush™ ไร้รอยขีด · มีกล้องให้ดูจากในรถได้</strong>
+          </footer>
+        </article>
+
         <article class="persona-card">
-          <div class="persona-card__avatar">อ</div>
           <header class="persona-card__head">
-            <h4>คุณเอก</h4>
-            <small>45 ปี · เจ้าของกิจการ · BMW Series 5</small>
-            <span class="persona-card__tag">Urban Car Owner</span>
+            <div class="persona-card__avatar">พ</div>
+            <div class="persona-card__meta">
+              <h4>คุณพิม</h4>
+              <small>29 ปี · Freelancer · Honda Jazz</small>
+              <span class="persona-card__tag">Busy Lifestyle</span>
+            </div>
           </header>
-          <div class="persona-card__body">
-            <dl>
-              <dt>พฤติกรรม</dt>
-              <dd>ใส่ใจภาพลักษณ์ · ไม่ไว้ใจร้านล้างมือ (กลัวรอยขีด)</dd>
-              <dt>ความต้องการ</dt>
-              <dd>แปรงต้องนุ่ม ปลอดภัยกับสีรถ · เครื่องต้องสะอาดจริง</dd>
-              <dt>จุดตัดสินใจ</dt>
-              <dd>EVA CottonBrush™ ไร้รอยขีด · มีกล้องให้ดูจากในรถได้</dd>
-            </dl>
+          <blockquote class="persona-card__quote">
+            "ตารางไม่แน่นอน บางวันถึงบ้านเที่ยงคืน · อยากล้างได้ตอนไหนก็ได้"
+          </blockquote>
+          <div class="persona-card__traits">
+            <div class="trait"><span class="trait__label">ความสะดวก</span><div class="trait__bar"><div class="trait__fill" style="width:85%"></div></div><span class="trait__value">85</span></div>
+            <div class="trait"><span class="trait__label">เร่งรีบ</span><div class="trait__bar"><div class="trait__fill" style="width:75%"></div></div><span class="trait__value">75</span></div>
+            <div class="trait"><span class="trait__label">ใส่ใจราคา</span><div class="trait__bar"><div class="trait__fill" style="width:65%"></div></div><span class="trait__value">65</span></div>
+            <div class="trait"><span class="trait__label">รักเทคโนโลยี</span><div class="trait__bar"><div class="trait__fill" style="width:70%"></div></div><span class="trait__value">70</span></div>
           </div>
+          <ul class="persona-card__chips">
+            <li>Honda Jazz</li>
+            <li>Freelancer</li>
+            <li>Night owl</li>
+          </ul>
+          <footer class="persona-card__trigger">
+            <span class="persona-card__trigger-label">จุดตัดสินใจ</span>
+            <strong>แพ็กเกจ Flash Wash ฿299/เดือน · เปิด 24/7 · สแกน QR จ่ายเอง</strong>
+          </footer>
         </article>
-        <article class="persona-card">
-          <div class="persona-card__avatar">พ</div>
+
+        <article class="persona-card persona-card--tech">
           <header class="persona-card__head">
-            <h4>คุณพิม</h4>
-            <small>29 ปี · Freelancer · Honda Jazz</small>
-            <span class="persona-card__tag">Busy Lifestyle</span>
+            <div class="persona-card__avatar">ต</div>
+            <div class="persona-card__meta">
+              <h4>คุณโต้ง</h4>
+              <small>25 ปี · Software Engineer · Tesla Model 3</small>
+              <span class="persona-card__tag">Tech-friendly</span>
+            </div>
           </header>
-          <div class="persona-card__body">
-            <dl>
-              <dt>พฤติกรรม</dt>
-              <dd>ตารางไม่แน่นอน · บางวันถึงบ้านเที่ยงคืน · ชอบ self-service</dd>
-              <dt>ความต้องการ</dt>
-              <dd>เปิด 24 ชม. · ไม่ต้องเข้าคิวคนล้าง · สมัครรายเดือนได้</dd>
-              <dt>จุดตัดสินใจ</dt>
-              <dd>แพ็กเกจ Flash Wash ฿299/เดือน · เปิด 24/7 · สแกน QR จ่ายเอง</dd>
-            </dl>
+          <blockquote class="persona-card__quote">
+            "ถ้ายังต้องเซ็นกระดาษ ยังต้องหยิบเงินสด ผมไม่ไป"
+          </blockquote>
+          <div class="persona-card__traits">
+            <div class="trait"><span class="trait__label">ความสะดวก</span><div class="trait__bar"><div class="trait__fill" style="width:70%"></div></div><span class="trait__value">70</span></div>
+            <div class="trait"><span class="trait__label">เร่งรีบ</span><div class="trait__bar"><div class="trait__fill" style="width:60%"></div></div><span class="trait__value">60</span></div>
+            <div class="trait"><span class="trait__label">ใส่ใจราคา</span><div class="trait__bar"><div class="trait__fill" style="width:45%"></div></div><span class="trait__value">45</span></div>
+            <div class="trait"><span class="trait__label">รักเทคโนโลยี</span><div class="trait__bar"><div class="trait__fill" style="width:95%"></div></div><span class="trait__value">95</span></div>
           </div>
+          <ul class="persona-card__chips">
+            <li>Tesla Model 3</li>
+            <li>Software Eng.</li>
+            <li>Early adopter</li>
+          </ul>
+          <footer class="persona-card__trigger">
+            <span class="persona-card__trigger-label">จุดตัดสินใจ</span>
+            <strong>Scan-Pay-Wash ไม่ต้องโหลดแอป · T-REX Point · ป้ายทะเบียนจำได้</strong>
+          </footer>
         </article>
-        <article class="persona-card">
-          <div class="persona-card__avatar">ต</div>
-          <header class="persona-card__head">
-            <h4>คุณโต้ง</h4>
-            <small>25 ปี · Software Engineer · Tesla Model 3</small>
-            <span class="persona-card__tag">Tech-friendly</span>
-          </header>
-          <div class="persona-card__body">
-            <dl>
-              <dt>พฤติกรรม</dt>
-              <dd>Early adopter · ใช้ cashless 100% · ชอบเทคโนโลยี</dd>
-              <dt>ความต้องการ</dt>
-              <dd>จ่ายผ่าน TP+/TrueMoney/LINE Pay · สะสมแต้ม · มีรีวิว</dd>
-              <dt>จุดตัดสินใจ</dt>
-              <dd>Scan-Pay-Wash ไม่ต้องโหลดแอป · T-REX Point · ป้ายทะเบียนจำได้</dd>
-            </dl>
-          </div>
-        </article>
+
       </div>
       <aside class="persona__note">
         * 4 Personas สังเคราะห์จากการศึกษาตลาดภายในและ global study ของธุรกิจ car wash · แต่ละสาขาควรปรับสัดส่วนตามทำเลและพื้นที่
@@ -2386,7 +2477,6 @@
               <li>สอนการสแกน QR และเลือกโปรแกรมล้าง</li>
               <li>โบกเชิญรถที่ผ่านทางเข้าให้มาลองใช้ (soft invitation)</li>
               <li>เก็บ feedback ลูกค้า + แนะนำ Membership</li>
-              <li>ดูแลความสะอาดรอบเครื่อง + ช่วยเป่าแห้งเสริม (upsell)</li>
             </ol>
           </div>
           <div class="promotor__col">
@@ -2562,9 +2652,9 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=20261222b"></script>
-<script src="js/main.js?v=20261222b"></script>
-<script src="js/insider.js?v=20261222b"></script>
+<script src="js/config.js?v=20261222c"></script>
+<script src="js/main.js?v=20261222c"></script>
+<script src="js/insider.js?v=20261222c"></script>
 <script id="membership-vertical-script">
 (() => {
   "use strict";
