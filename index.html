@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Itim&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261222c">
-<link rel="stylesheet" href="css/insider.css?v=20261222c">
+<link rel="stylesheet" href="css/styles.css?v=20261222d">
+<link rel="stylesheet" href="css/insider.css?v=20261222d">
 <style>
 /* Photographic artwork for Why T-REX cards. Keep the existing text, chip and rail behavior. */
 .why-card__media--photo{
@@ -2257,29 +2257,33 @@
       <header class="section__header">
         <span class="kicker">บทที่ 2</span>
         <h2>ประเมินจำนวนรถผ่าน · <span class="accent">จาก Google Maps</span></h2>
-        <p>วางลิงก์ Google Maps หรือพิกัดลงในเครื่องมือ · ทีมส่งผลวิเคราะห์กลับภายใน 24 ชั่วโมง</p>
+        <p>วางลิงก์ Google Maps หรือพิกัดทำเลที่สนใจ · ระบบจะดึง signal เบื้องต้นให้ทันที · ทีมคอนเฟิร์มผลวิเคราะห์ละเอียดตามมา</p>
       </header>
-      <div class="traffic">
-        <form class="traffic__form" id="trafficForm" data-form-id="traffic-estimator" novalidate>
-          <p class="traffic__intro">วางลิงก์ Google Maps หรือพิกัด (lat, long) ของทำเลที่สนใจ · ทีมจะประเมินจำนวนรถสัญจรและส่งผลวิเคราะห์เบื้องต้นกลับภายใน <strong>24 ชั่วโมง</strong></p>
+      <div class="traffic traffic--wip" aria-disabled="true">
+        <div class="traffic__wip-banner" role="status">
+          <span class="traffic__wip-badge">อยู่ระหว่างการพัฒนา</span>
+          <p>เครื่องมือประเมินทำเลอัตโนมัติกำลังพัฒนาอยู่ · เบื้องต้นถ้าคุณอยากให้ทีมช่วยประเมิน ส่งข้อความผ่านฟอร์มติดต่อด้านล่างของหน้านี้ได้เลย</p>
+        </div>
+        <form class="traffic__form" aria-hidden="true">
+          <p class="traffic__intro">วางลิงก์ Google Maps หรือพิกัด (lat, long) ของทำเลที่สนใจ · ระบบจะเช็ค POI รอบ ๆ (ปั๊ม · ร้านอาหาร · ชุมชน · คู่แข่ง) และคำนวณ density score ให้ทันที</p>
           <label>
             <span>ลิงก์ Google Maps</span>
-            <input type="url" name="mapsUrl" id="trafficMapsUrl" placeholder="https://maps.app.goo.gl/XXXX">
+            <input type="url" placeholder="https://maps.app.goo.gl/XXXX" disabled>
           </label>
           <div class="traffic__coord">
             <label>
               <span>หรือพิกัด Latitude</span>
-              <input type="text" name="lat" id="trafficLat" placeholder="13.7563">
+              <input type="text" placeholder="13.7563" disabled>
             </label>
             <label>
               <span>Longitude</span>
-              <input type="text" name="lng" id="trafficLng" placeholder="100.5018">
+              <input type="text" placeholder="100.5018" disabled>
             </label>
           </div>
           <label>
             <span>ประเภททำเล</span>
-            <select name="placeType" id="trafficType">
-              <option value="">— เลือก —</option>
+            <select disabled>
+              <option>— เลือก —</option>
               <option>ปั๊มน้ำมัน / Service Station</option>
               <option>คอมมูนิตี้มอลล์ / โชว์รูม</option>
               <option>ลานจอด / อาคารสำนักงาน</option>
@@ -2289,17 +2293,15 @@
           </label>
           <label>
             <span>ชื่อ-นามสกุล และเบอร์ติดต่อกลับ</span>
-            <input type="text" name="contact" id="trafficContact" placeholder="เช่น สมชาย 089-xxx-xxxx" required>
+            <input type="text" placeholder="เช่น สมชาย 089-xxx-xxxx" disabled>
           </label>
           <label>
             <span>รายละเอียดเพิ่มเติม (ไม่บังคับ)</span>
-            <textarea name="details" rows="3" placeholder="เช่น รถผ่านประมาณ 2,000 คัน/วัน · มี 7-Eleven หน้าปั๊ม · อยู่ใกล้ชุมชน..."></textarea>
+            <textarea rows="3" placeholder="เช่น มีชุมชนใกล้ ๆ · อยู่ใกล้คอมมูนิตี้มอลล์..." disabled></textarea>
           </label>
-          <button type="submit" class="btn btn--primary btn--lg">
-            ส่งขอวิเคราะห์ทำเล
+          <button type="button" class="btn btn--primary btn--lg" disabled>
+            ประเมินทำเลอัตโนมัติ (เร็ว ๆ นี้)
           </button>
-          <p class="traffic__thanks" hidden>ขอบคุณค่ะ · ทีมได้รับคำขอแล้ว · จะส่งผลวิเคราะห์กลับภายใน 24 ชั่วโมง</p>
-          <p class="traffic__error" hidden>ส่งไม่สำเร็จ · กรุณาลองใหม่</p>
         </form>
       </div>
     </div>
@@ -2653,9 +2655,9 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=20261222c"></script>
-<script src="js/main.js?v=20261222c"></script>
-<script src="js/insider.js?v=20261222c"></script>
+<script src="js/config.js?v=20261222d"></script>
+<script src="js/main.js?v=20261222d"></script>
+<script src="js/insider.js?v=20261222d"></script>
 <script id="membership-vertical-script">
 (() => {
   "use strict";
