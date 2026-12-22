@@ -1635,14 +1635,52 @@ p{ margin: 0; }
 
 
 
-/* Pillars inside Machine section — one-row cards */
-.machine__pillars{
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-  margin-top: 28px;
+/* TX535 technology. Keep the specifications outside the card grid. */
+.tx-tech { margin: 0 0 48px; scroll-margin-top: 108px; }
+.tx-tech header { text-align:center; margin:0 auto 32px; }
+.tx-tech header p { font-size:clamp(16px,1.5vw,20px); color:#5b5553; line-height:1.65; text-wrap:balance; }
+.tx-tech .tx-tech__eyebrow, .tx-tech__number {
+  display:flex; align-items:center; gap:12px; font:800 14px/1.4 var(--f-head);
+  letter-spacing:1.5px; color:var(--orange-600);
 }
-.machine__pillars .pillar--featured{ grid-column: auto; }
-@media (max-width: 1100px){ .machine__pillars{ grid-template-columns: repeat(3, 1fr); } .machine__pillars .pillar--featured{ grid-column: 1 / -1; background: var(--orange); } }
-@media (max-width: 720px){  .machine__pillars{ grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px){  .machine__pillars{ grid-template-columns: 1fr; } }
+.tx-tech .tx-tech__eyebrow { justify-content:center; }
+.tx-tech__eyebrow::before, .tx-tech__eyebrow::after, .tx-tech__number span::after {
+  content:""; display:inline-block; width:32px; height:2px; background:var(--orange);
+}
+.tx-tech__number span { display:flex; align-items:center; gap:10px; font-size:17px; }
+.tx-tech h3 { font-size:clamp(32px,4vw,54px); line-height:1.32; margin:14px 0 8px; }
+.tx-tech h3 span { color:var(--orange); }
+.tx-tech__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.tx-tech article { border-radius:var(--radius-l); overflow:hidden; background:var(--panel); }
+.tx-tech__photo { position:relative; padding-top:60.5%; }
+.tx-tech__photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.tx-tech__body { padding:24px clamp(22px,2.3vw,32px) 30px; overflow-wrap:anywhere; }
+.tx-tech h4 { font-size:clamp(22px,2.15vw,30px); line-height:1.35; margin:10px 0 6px; }
+.tx-tech__body p { font-size:clamp(16px,1.42vw,19px); color:#554f4d; line-height:1.65; }
+.tx-tech strong { color:#c3380d; white-space:nowrap; }
+.tx-tech small { display:block; font-size:14px; color:#675e59; margin-top:8px; }
+.tx-tech .tx-tech__hero {
+  grid-column:1/-1; display:grid; grid-template-columns:54% 46%;
+  background:var(--carbon); color:white;
+}
+.tx-tech__hero .tx-tech__body { align-self:center; padding:clamp(26px,3.6vw,52px); }
+.tx-tech__hero .tx-tech__number { color:#ff733e; }
+.tx-tech__hero h4 { color:white; font-size:clamp(29px,3.15vw,44px); margin:20px 0 0; }
+.tx-tech__hero p { color:#e6e1df; }
+.tx-tech__hero .tx-tech__lead { font:bold clamp(21px,2vw,28px)/1.5 var(--f-head); color:white; margin-bottom:12px; }
+@media (max-width:760px) {
+  .tx-tech__grid, .tx-tech .tx-tech__hero { grid-template-columns:1fr; gap:0; }
+  .tx-tech__grid { row-gap:18px; }
+  .tx-tech article { border-radius:var(--radius-m); }
+  .tx-tech__body, .tx-tech__hero .tx-tech__body { padding:18px 20px 22px; }
+  .tx-tech h3 { font-size:clamp(25px,7.7vw,34px); }
+  .tx-tech h3 span { display:block; }
+  .tx-tech header { margin-bottom:22px; }
+  .tx-tech header br { display:none; }
+  .tx-tech header p { font-size:15px; }
+  .tx-tech .tx-tech__eyebrow, .tx-tech__number { font-size:11px; gap:8px; letter-spacing:1px; }
+  .tx-tech__number span { font-size:14px; }
+  .tx-tech h4 { font-size:clamp(18px,5.1vw,24px); }
+  .tx-tech__hero h4 { font-size:clamp(23px,7.4vw,32px); margin-top:12px; }
+  .tx-tech small { font-size:13px; }
+}
