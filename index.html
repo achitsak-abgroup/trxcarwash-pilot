@@ -76,6 +76,26 @@
   #partners .partner-logo {height:88px;padding:10px;}
   #partners .partner-logo img {height:62px;max-height:62px;}
 }
+/* Optical balance: adjust visible artwork rather than the PNG canvas.
+   Keep all official assets, colours and aspect ratios unchanged. */
+#partners .partner-logo img {
+  transform-origin:center;
+  transform:scale(var(--logo-scale,1));
+}
+#partners .partner-logo img[alt="PTT"] { --logo-scale:.88; }
+#partners .partner-logo img[alt="Shell"] { --logo-scale:.96; }
+#partners .partner-logo img[alt="Bangchak"] { --logo-scale:1.12; }
+#partners .partner-logo img[alt="CJ More"] { --logo-scale:.83; }
+#partners .partner-logo img[alt="7-Eleven"] { --logo-scale:.95; }
+#partners .partner-logo img[alt="TrueMoney"] { --logo-scale:.94; }
+#partners .partner-logo img[alt="LINE Pay"] { --logo-scale:1.62; }
+#partners .partner-logo img[alt="WeChat Pay"] { --logo-scale:1.55; }
+/* At the narrow end of the eight-column layout, keep long wordmarks
+   safely inside the same-size tiles. */
+@media(min-width:1051px) and (max-width:1190px) {
+  #partners .partner-logo img[alt="LINE Pay"] { --logo-scale:1.48; }
+  #partners .partner-logo img[alt="WeChat Pay"] { --logo-scale:1.41; }
+}
 </style>
 </head>
 <body>
