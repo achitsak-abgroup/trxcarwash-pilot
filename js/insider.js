@@ -129,36 +129,36 @@
   function show(el) { if (el) el.hidden = false; }
   function hide(el) { if (el) el.hidden = true; }
 
-  async function actuallySubmit() {
+  // Optimistic unlock: reveal content instantly, submit lead in background.
+  // Rationale: never let a flaky network block the user from what they came for.
+  function actuallySubmit() {
     const payload = buildPayload();
     const endpoint = cfg.LEADS_ENDPOINT;
 
-    if (btn) btn.disabled = true;
-    if (btnLabel) btnLabel.textContent = 'กำลังส่ง...';
+    // 1. Unlock + reveal RIGHT AWAY — no network wait.
+    setUnlocked();
+    closeModal();
+    revealSecret();
+    const firstSecret = document.getElementById('feasibility');
+    if (firstSecret) firstSecret.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-    try {
-      if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-      }
-      // Success (or no endpoint configured — still unlock so dev works)
-      setUnlocked();
-      show(okMsg);
-      setTimeout(function () {
-        closeModal();
-        revealSecret();
-        const firstSecret = document.getElementById('feasibility');
-        if (firstSecret) firstSecret.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 1200);
-    } catch (err) {
-      show(errMsg);
-    } finally {
-      if (btn) btn.disabled = false;
-      if (btnLabel) btnLabel.textContent = 'ปลดล็อกเนื้อหา';
+    // 2. Fire lead submission in background (fire-and-forget).
+    //    Use sendBeacon when available so it survives page unload.
+    if (endpoint) {
+      try {
+        const body = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          const blob = new Blob([body], { type: 'application/json' });
+          navigator.sendBeacon(endpoint, blob);
+        } else {
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            keepalive: true
+          }).catch(function () { /* silent — user already got content */ });
+        }
+      } catch (_) { /* never block UX on telemetry */ }
     }
   }
 
@@ -191,12 +191,18 @@
     '<span class="dev-bar__tag">DEV</span>' +
     '<span class="dev-bar__hint">สำหรับทีมทดสอบ (ไม่ขึ้นบนเว็บจริง)</span>' +
     '<button type="button" class="dev-bar__btn" data-dev="reset">ล้างสถานะ + รีโหลด</button>' +
+    '<button type="button" class="dev-bar__btn" data-dev="unlock">ปลดล็อกข้ามฟอร์ม</button>' +
     '<button type="button" class="dev-bar__btn" data-dev="autofill">กรอก paywall อัตโนมัติ</button>' +
     '<button type="button" class="dev-bar__close" aria-label="ซ่อนแถบนี้">×</button>';
   document.body.appendChild(bar);
 
   bar.querySelector('[data-dev="reset"]').addEventListener('click', function () {
     try { localStorage.removeItem('trx_insider_unlocked'); } catch (e) {}
+    location.reload();
+  });
+
+  bar.querySelector('[data-dev="unlock"]').addEventListener('click', function () {
+    try { localStorage.setItem('trx_insider_unlocked', '1'); } catch (e) {}
     location.reload();
   });
 
