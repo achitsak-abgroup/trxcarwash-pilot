@@ -57,8 +57,8 @@
 .paywall-trigger{
   background: var(--carbon);
   color: #fff;
-  padding: clamp(60px, 10vw, 100px) 0;
-  margin-top: 40px;
+  padding: clamp(44px, 6vw, 68px) 0;
+  margin-top: 0;
   position: relative;
   overflow: hidden;
   border-top: 1px solid rgba(255,255,255,.06);
@@ -357,7 +357,7 @@ body.paywall-open{ overflow: hidden; }
 /* Mobile */
 @media (max-width: 640px){
   .paywall__box{ padding: 28px 22px; }
-  .paywall-trigger{ padding: 60px 0; }
+  .paywall-trigger{ padding: 40px 0; }
 }
 
 /* =============================================================
@@ -374,7 +374,7 @@ body.paywall-open{ overflow: hidden; }
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   padding: 28px;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
   box-shadow: 0 10px 30px rgba(28,26,26,.06);
   position: relative;
 }
@@ -610,7 +610,7 @@ body.paywall-open{ overflow: hidden; }
 
 .compare__notes{
   max-width: 920px;
-  margin: 40px auto 0;
+  margin: 24px auto 0;
   background: var(--panel);
   padding: 24px 28px;
   border-radius: var(--radius-m);
@@ -717,7 +717,7 @@ body.paywall-open{ overflow: hidden; }
 .roadmap-step--goal .roadmap-step__num{ color: var(--sun); }
 .roadmap-step__card p{ font-size: 12px; color: var(--mute); line-height: 1.5; }
 .roadmap__note{
-  margin-top: 32px;
+  margin-top: 20px;
   text-align: center;
   font-size: 12px;
   color: var(--mute);
@@ -927,7 +927,7 @@ body.paywall-open{ overflow: hidden; }
 
 .tiers__note{
   max-width: 820px;
-  margin: 32px auto 0;
+  margin: 20px auto 0;
   font-size: 12px;
   color: var(--mute);
   line-height: 1.6;

@@ -76,8 +76,8 @@ p{ margin: 0; }
   background: var(--orange-100);
 }
 .hand{ font-family: var(--f-hand); color: var(--orange); font-weight:400; }
-.section{ padding: 64px 0; }
-.section__header{ max-width: 720px; margin: 0 auto 36px; text-align:center; display:grid; gap:10px; }
+.section{ padding: 48px 0; }
+.section__header{ max-width: 720px; margin: 0 auto 24px; text-align:center; display:grid; gap:8px; }
 .section__header h2{ font-size: clamp(32px, 4vw, 48px); }
 .section__header p{ color: var(--mute); font-size: 17px; }
 
@@ -569,7 +569,7 @@ p{ margin: 0; }
 /* ---------- CTA ---------- */
 .cta{
   background: var(--orange);
-  color: #fff; padding: 96px 0; position:relative; overflow:hidden;
+  color: #fff; padding: 56px 0; position:relative; overflow:hidden;
 }
 .cta::before{
   content:''; position:absolute; inset:auto auto -40% -20%;
@@ -628,11 +628,11 @@ p{ margin: 0; }
 /* ---------- Footer ---------- */
 .foot{
   background: var(--carbon); color: #fff;
-  padding: 72px 0 0;
+  padding: 48px 0 0;
 }
 .foot__inner{
-  display:grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 48px;
-  padding-bottom: 48px;
+  display:grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px;
+  padding-bottom: 32px;
 }
 .foot__brand p{ color: rgba(255,255,255,.65); margin-top: 14px; font-size: 14px; }
 .foot__col h4{ color: #fff; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
@@ -826,8 +826,8 @@ p{ margin: 0; }
 }
 
 @media (max-width: 720px){
-  .section{ padding: 48px 0; }
-  .section__header{ margin: 0 auto 28px; }
+  .section{ padding: 36px 0; }
+  .section__header{ margin: 0 auto 20px; }
   .nav__menu{
     display:none;
     position: absolute; top: 80px; left: 0; right: 0;
