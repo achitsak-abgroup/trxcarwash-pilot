@@ -45,6 +45,38 @@
 }
 </style>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<style id="partner-logo-official-styles">
+/* Official partner artwork: retain each brand's colour and proportions. */
+#partners .partners__row {
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:14px;
+}
+#partners .partner-logo {
+  min-width:0;
+  width:100%;
+  height:96px;
+  padding:12px 10px;
+  overflow:hidden;
+}
+#partners .partner-logo img {
+  display:block;
+  max-width:100%;
+  max-height:68px;
+  width:100%;
+  height:68px;
+  object-fit:contain;
+  filter:none;
+}
+@media(max-width:1050px) {
+  #partners .partners__row {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media(max-width:560px) {
+  #partners .partners__row {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  #partners .partner-logo {height:88px;padding:10px;}
+  #partners .partner-logo img {height:62px;max-height:62px;}
+}
+</style>
 </head>
 <body>
 
@@ -908,14 +940,14 @@
     </header>
 
     <div class="partners__row">
-      <div class="partner-logo"><img src="images/partners/ptt.svg" alt="PTT" loading="lazy"></div>
-      <div class="partner-logo partner-logo--mono"><img src="images/partners/shell.svg" alt="Shell" loading="lazy"></div>
-      <div class="partner-logo"><img src="images/partners/bangchak.svg" alt="Bangchak" loading="lazy"></div>
-      <div class="partner-logo"><img src="images/partners/cj.svg" alt="CJ More" loading="lazy"></div>
-      <div class="partner-logo"><img src="images/partners/seven.svg" alt="7-Eleven" loading="lazy"></div>
-      <div class="partner-logo"><img src="images/partners/truemoney.svg" alt="TrueMoney" loading="lazy"></div>
-      <div class="partner-logo partner-logo--mono partner-logo--green"><img src="images/partners/line.svg" alt="LINE Pay" loading="lazy"><span>LINE Pay</span></div>
-      <div class="partner-logo partner-logo--mono partner-logo--wechat"><img src="images/partners/wechat.svg" alt="WeChat Pay" loading="lazy"><span>WeChat Pay</span></div>
+      <div class="partner-logo"><img src="images/partners/PTT.png" alt="PTT" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="images/partners/Shell.png" alt="Shell" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="images/partners/Bangchak.png" alt="Bangchak" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="images/partners/CJM.png" alt="CJ More" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="images/partners/7-Eleven.png" alt="7-Eleven" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="images/partners/TureMoney.png" alt="TrueMoney" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="images/partners/LinePay.png" alt="LINE Pay" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="images/partners/WCP.png" alt="WeChat Pay" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
