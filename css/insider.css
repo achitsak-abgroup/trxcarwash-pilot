@@ -296,8 +296,8 @@ body.paywall-open{ overflow: hidden; }
 .compare-card__scroll{
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin: 0 -8px;
-  padding: 0 8px;
+  margin: 14px -8px 0;
+  padding: 14px 8px 0;
   scrollbar-width: thin;
 }
 .compare-card__scroll:focus-visible{ outline: 2px solid var(--orange); outline-offset: 4px; border-radius: var(--radius-m); }
