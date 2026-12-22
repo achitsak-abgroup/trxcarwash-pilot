@@ -231,114 +231,200 @@
 
 /* =============================================================
    Feasibility detailed calculator (secret #1)
+   Inputs: รถ/วัน (wd/we) + ปัจจัยฤดูกาล + ราคา + ต้นทุนคงที่
+   Fixed assumptions: เปิด 24 ชม. 365 วัน · ต้นทุนผันแปร ฿18/คัน · ลงทุน ฿1.69M
    ============================================================= */
 (function () {
-  const carsIn = document.getElementById('feasCarsIn');
-  if (!carsIn) return;
+  const wdIn = document.getElementById('feasWdIn');
+  if (!wdIn) return;
 
-  const hoursIn = document.getElementById('feasHoursIn');
+  const weIn = document.getElementById('feasWeIn');
+  const seasonIn = document.getElementById('feasSeasonIn');
   const priceIn = document.getElementById('feasPriceIn');
-  const daysIn = document.getElementById('feasDaysIn');
   const fixedIn = document.getElementById('feasFixedIn');
-  const varIn = document.getElementById('feasVarIn');
 
-  const INVESTMENT = 1790000;
-  const CHART_W = 400;
-  const CHART_ZERO = 140;
-  const CHART_TOP = 20;
-  const CHART_BOTTOM = 170;
+  const INVESTMENT = 1690000;
+  const VAR_PER_CAR = 18;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const CHART_W = 400, CHART_ZERO = 140, CHART_TOP = 20, CHART_BOTTOM = 170;
+  const BARS_W = 400, BARS_H = 140, BARS_PAD = 8;
 
   const fmt = n => '฿' + Math.round(n).toLocaleString();
   const fmtM = n => '฿' + (n / 1_000_000).toFixed(2) + 'M';
 
   function render() {
-    const cars = +carsIn.value;
-    const hours = +hoursIn.value;
+    const wd = +wdIn.value;
+    const we = +weIn.value;
+    const seasonPct = +seasonIn.value;
+    const season = seasonPct / 100;
     const price = +priceIn.value;
-    const days = +daysIn.value;
     const fixed = +fixedIn.value;
-    const vari = +varIn.value;
 
-    const carsPerDay = cars * hours;
-    const revenue = carsPerDay * price * days;
-    const opex = fixed + vari;
-    const ebitda = Math.max(0, revenue - opex);
-    const ebitdaYr = ebitda * 12;
-    const payback = ebitdaYr > 0 ? INVESTMENT / ebitdaYr : Infinity;
-    const total10 = ebitdaYr * 10 - INVESTMENT;
-    const irr = INVESTMENT > 0 ? (ebitdaYr / INVESTMENT) * 100 : 0;
+    // Weekly total (5 weekdays + 2 weekend)
+    const weekTotal = wd * 5 + we * 2;
+    const annualCars = weekTotal * 52;
+    const monthlyAvgCars = annualCars / 12;
 
-    document.getElementById('feasCars').textContent = cars.toFixed(1).replace(/\.0$/, '');
-    document.getElementById('feasHours').textContent = hours;
+    const monthlyRevenue = monthlyAvgCars * price;
+    const monthlyVariable = monthlyAvgCars * VAR_PER_CAR;
+    const monthlyOpex = fixed + monthlyVariable;
+    const monthlyEbitda = monthlyRevenue - monthlyOpex;
+    const annualEbitda = monthlyEbitda * 12;
+
+    const payback = annualEbitda > 0 ? INVESTMENT / annualEbitda : Infinity;
+    const total10 = annualEbitda * 10 - INVESTMENT;
+    const irr = INVESTMENT > 0 ? (annualEbitda / INVESTMENT) * 100 : 0;
+
+    // Text updates
+    document.getElementById('feasWd').textContent = wd;
+    document.getElementById('feasWe').textContent = we;
+    document.getElementById('feasSeason').textContent = seasonPct;
     document.getElementById('feasPrice').textContent = price;
-    document.getElementById('feasDays').textContent = days;
-    document.getElementById('feasFixed').textContent = fixed.toLocaleString();
-    document.getElementById('feasVar').textContent = vari.toLocaleString();
-
-    document.getElementById('feasRevenue').textContent = fmt(revenue);
-    document.getElementById('feasOpex').textContent = fmt(opex);
-    document.getElementById('feasEbitda').textContent = fmt(ebitda);
-    document.getElementById('feasCarsDay').textContent = Math.round(carsPerDay);
     document.getElementById('feasPrice2').textContent = price;
-    document.getElementById('feasDays2').textContent = days;
+    document.getElementById('feasFixed').textContent = fixed.toLocaleString();
     document.getElementById('feasFixed2').textContent = fixed.toLocaleString();
-    document.getElementById('feasVar2').textContent = vari.toLocaleString();
+    document.getElementById('feasVarMonth').textContent = Math.round(monthlyVariable).toLocaleString();
+    document.getElementById('feasCarsMonth').textContent = Math.round(monthlyAvgCars).toLocaleString();
 
-    document.getElementById('feasPayback').textContent = isFinite(payback)
+    document.getElementById('feasRevenue').textContent = fmt(monthlyRevenue);
+    document.getElementById('feasOpex').textContent = fmt(monthlyOpex);
+    document.getElementById('feasEbitda').textContent = fmt(Math.max(0, monthlyEbitda));
+    document.getElementById('feasPayback').textContent = isFinite(payback) && payback > 0
       ? '~' + payback.toFixed(1).replace(/\.0$/, '') + ' ปี'
       : '—';
     document.getElementById('feasTotal10').textContent = fmtM(total10);
-    document.getElementById('feasIrr').textContent = '~' + Math.round(irr) + '%';
+    document.getElementById('feasIrr').textContent = '~' + Math.round(Math.max(0, irr)) + '%';
 
-    [carsIn, hoursIn, priceIn, daysIn, fixedIn, varIn].forEach(el => {
+    // Slider fill visual
+    [wdIn, weIn, seasonIn, priceIn, fixedIn].forEach(el => {
       const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
       el.style.setProperty('--v', pct + '%');
     });
 
-    // Cumulative cash flow (120 months)
+    renderWeekBars(wd, we);
+    renderYearBars(monthlyAvgCars, season);
+    renderCashFlow(monthlyEbitda);
+  }
+
+  function makeEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
+    return el;
+  }
+
+  // 7 bars: Mon-Sun
+  function renderWeekBars(wd, we) {
+    const svg = document.getElementById('feasBarsWeek');
+    if (!svg) return;
+    svg.innerHTML = '';
+    const values = [wd, wd, wd, wd, wd, we, we];
+    const max = Math.max(...values) * 1.15;
+    const barW = (BARS_W - BARS_PAD * 8) / 7;
+
+    values.forEach((v, i) => {
+      const x = BARS_PAD + i * (barW + BARS_PAD);
+      const h = max > 0 ? (v / max) * (BARS_H - 30) : 0;
+      const y = BARS_H - h - 20;
+      const isWeekend = i >= 5;
+
+      svg.appendChild(makeEl('rect', {
+        x, y, width: barW, height: h, rx: 4,
+        fill: isWeekend ? '#F64919' : '#FEE7DF'
+      }));
+      const label = makeEl('text', {
+        x: x + barW / 2, y: y - 4,
+        'text-anchor': 'middle',
+        'font-size': 10, 'font-weight': 700,
+        fill: isWeekend ? '#D73C10' : '#1C1A1A'
+      });
+      label.textContent = v;
+      svg.appendChild(label);
+    });
+  }
+
+  // 12 bars: Jan-Dec with seasonal cosine wave (peak at March = hot/dry season)
+  function renderYearBars(monthlyAvg, seasonSwing) {
+    const svg = document.getElementById('feasBarsYear');
+    if (!svg) return;
+    svg.innerHTML = '';
+    const months = [];
+    for (let m = 0; m < 12; m++) {
+      const phase = (m - 2) / 12 * 2 * Math.PI;
+      months.push(monthlyAvg * (1 + seasonSwing * Math.cos(phase)));
+    }
+    const max = Math.max(...months, monthlyAvg) * 1.15;
+    const barW = (BARS_W - BARS_PAD * 13) / 12;
+
+    months.forEach((v, i) => {
+      const x = BARS_PAD + i * (barW + BARS_PAD);
+      const h = max > 0 ? (v / max) * (BARS_H - 20) : 0;
+      const y = BARS_H - h - 10;
+      const diff = v - monthlyAvg;
+      const fill = Math.abs(diff) < monthlyAvg * 0.02
+        ? '#FEE7DF' : diff > 0 ? '#F64919' : '#D4CCC6';
+      svg.appendChild(makeEl('rect', { x, y, width: barW, height: h, rx: 3, fill }));
+    });
+
+    // Dashed average line
+    const avgY = BARS_H - 10 - (monthlyAvg / max) * (BARS_H - 20);
+    svg.appendChild(makeEl('line', {
+      x1: 0, y1: avgY, x2: BARS_W, y2: avgY,
+      stroke: '#1C1A1A', 'stroke-width': 1,
+      'stroke-dasharray': '3 3', opacity: 0.4
+    }));
+    const avgLabel = makeEl('text', {
+      x: BARS_W - 4, y: avgY - 3,
+      'text-anchor': 'end', 'font-size': 9, fill: '#7A7370'
+    });
+    avgLabel.textContent = 'เฉลี่ย';
+    svg.appendChild(avgLabel);
+  }
+
+  // Cumulative cash flow 10 years
+  function renderCashFlow(monthlyEbitda) {
     const months = 120;
     const dataPts = [-INVESTMENT];
     let cum = -INVESTMENT;
     for (let m = 1; m <= months; m++) {
-      cum += ebitda;
+      cum += monthlyEbitda;
       dataPts.push(cum);
     }
     const maxAbs = Math.max(...dataPts.map(Math.abs), 1);
     const upRange = CHART_ZERO - CHART_TOP;
     const downRange = CHART_BOTTOM - CHART_ZERO;
-    const scaleUp = upRange / maxAbs;
-    const scaleDown = downRange / maxAbs;
 
     const pts = dataPts.map((v, i) => {
       const x = (i / months) * CHART_W;
-      const y = CHART_ZERO - (v >= 0 ? v * scaleUp : v * scaleDown);
+      const y = CHART_ZERO - (v >= 0 ? v / maxAbs * upRange : v / maxAbs * downRange);
       return x.toFixed(1) + ',' + y.toFixed(1);
     }).join(' ');
 
     const line = document.getElementById('feasChartLine');
     const fill = document.getElementById('feasChartFill');
-    const paybackDot = document.getElementById('feasChartPayback');
-    const paybackLabel = document.getElementById('feasChartPaybackLabel');
+    const dot = document.getElementById('feasChartPayback');
+    const label = document.getElementById('feasChartPaybackLabel');
     if (line) line.setAttribute('points', pts);
     if (fill) fill.setAttribute('points', '0,' + CHART_ZERO + ' ' + pts + ' ' + CHART_W + ',' + CHART_ZERO);
 
-    if (isFinite(payback) && payback <= 10 && paybackDot && paybackLabel) {
-      const pbMonth = payback * 12;
+    const paybackYr = monthlyEbitda > 0 ? INVESTMENT / (monthlyEbitda * 12) : Infinity;
+    if (isFinite(paybackYr) && paybackYr <= 10 && dot && label) {
+      const pbMonth = paybackYr * 12;
       const pbX = (pbMonth / months) * CHART_W;
-      paybackDot.setAttribute('cx', pbX);
-      paybackDot.setAttribute('cy', CHART_ZERO);
-      paybackDot.style.display = '';
-      paybackLabel.setAttribute('x', pbX);
-      paybackLabel.setAttribute('y', CHART_ZERO);
-      paybackLabel.textContent = 'คืนทุน ~' + payback.toFixed(1).replace(/\.0$/, '') + ' ปี';
-      paybackLabel.style.display = '';
-    } else if (paybackDot && paybackLabel) {
-      paybackDot.style.display = 'none';
-      paybackLabel.style.display = 'none';
+      dot.setAttribute('cx', pbX);
+      dot.setAttribute('cy', CHART_ZERO);
+      dot.style.display = '';
+      label.setAttribute('x', pbX);
+      label.setAttribute('y', CHART_ZERO);
+      label.textContent = 'คืนทุน ~' + paybackYr.toFixed(1).replace(/\.0$/, '') + ' ปี';
+      label.style.display = '';
+    } else if (dot && label) {
+      dot.style.display = 'none';
+      label.style.display = 'none';
     }
   }
 
-  [carsIn, hoursIn, priceIn, daysIn, fixedIn, varIn].forEach(el => {
+  [wdIn, weIn, seasonIn, priceIn, fixedIn].forEach(el => {
     el.addEventListener('input', render);
   });
   render();

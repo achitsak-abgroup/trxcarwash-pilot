@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&family=Itim&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261222e">
-<link rel="stylesheet" href="css/insider.css?v=20261222e">
+<link rel="stylesheet" href="css/styles.css?v=20261222f">
+<link rel="stylesheet" href="css/insider.css?v=20261222f">
 <style>
 /* Photographic artwork for Why T-REX cards. Keep the existing text, chip and rail behavior. */
 .why-card__media--photo{
@@ -2150,25 +2150,33 @@
       <header class="section__header">
         <span class="kicker">บทที่ 1</span>
         <h2>วิเคราะห์ Feasibility · <span class="accent">แบบละเอียด</span></h2>
-        <p>ปรับ Timeline รายชั่วโมงได้ · รายได้ · EBITDA · Payback · IRR · กราฟ cash flow 10 ปี</p>
+        <p>เปิด 24 ชม. ตลอดปี · ปรับจำนวนรถเข้า-ออก/วัน · ปัจจัยฤดูกาล · ดูรายได้ Payback IRR และกราฟรายวัน/รายเดือน/10 ปี</p>
       </header>
       <div class="feasibility">
         <div class="feasibility__inputs">
           <label class="feasibility__field">
             <div class="feasibility__field-head">
-              <span>จำนวนรถ/ชั่วโมง เฉลี่ย</span>
-              <output><strong id="feasCars">2.0</strong> คัน/ชม.</output>
+              <span>รถ/วัน · วันธรรมดา (จ-ศ)</span>
+              <output><strong id="feasWd">30</strong> คัน</output>
             </div>
-            <input type="range" id="feasCarsIn" min="0.5" max="10" step="0.5" value="2">
-            <div class="feasibility__field-scale"><small>0.5</small><small>10</small></div>
+            <input type="range" id="feasWdIn" min="10" max="150" step="5" value="30">
+            <div class="feasibility__field-scale"><small>10</small><small>150</small></div>
           </label>
           <label class="feasibility__field">
             <div class="feasibility__field-head">
-              <span>ชั่วโมงเปิด/วัน</span>
-              <output><strong id="feasHours">16</strong> ชม.</output>
+              <span>รถ/วัน · วันเสาร์-อาทิตย์</span>
+              <output><strong id="feasWe">45</strong> คัน</output>
             </div>
-            <input type="range" id="feasHoursIn" min="8" max="24" step="1" value="16">
-            <div class="feasibility__field-scale"><small>8</small><small>24</small></div>
+            <input type="range" id="feasWeIn" min="10" max="200" step="5" value="45">
+            <div class="feasibility__field-scale"><small>10</small><small>200</small></div>
+          </label>
+          <label class="feasibility__field">
+            <div class="feasibility__field-head">
+              <span>ความผันผวนตามฤดูกาล ±</span>
+              <output><strong id="feasSeason">15</strong>%</output>
+            </div>
+            <input type="range" id="feasSeasonIn" min="0" max="40" step="5" value="15">
+            <div class="feasibility__field-scale"><small>0%</small><small>40%</small></div>
           </label>
           <label class="feasibility__field">
             <div class="feasibility__field-head">
@@ -2180,64 +2188,68 @@
           </label>
           <label class="feasibility__field">
             <div class="feasibility__field-head">
-              <span>วันเปิด/เดือน</span>
-              <output><strong id="feasDays">30</strong> วัน</output>
-            </div>
-            <input type="range" id="feasDaysIn" min="25" max="31" step="1" value="30">
-            <div class="feasibility__field-scale"><small>25</small><small>31</small></div>
-          </label>
-          <label class="feasibility__field">
-            <div class="feasibility__field-head">
-              <span>คงที่/เดือน (เช่า + Worry Free)</span>
+              <span>ต้นทุนคงที่/เดือน (เช่า + Worry Free)</span>
               <output>฿<strong id="feasFixed">15,500</strong></output>
             </div>
             <input type="range" id="feasFixedIn" min="5000" max="40000" step="500" value="15500">
             <div class="feasibility__field-scale"><small>฿5K</small><small>฿40K</small></div>
           </label>
-          <label class="feasibility__field">
-            <div class="feasibility__field-head">
-              <span>ผันแปร/เดือน (น้ำ ไฟ น้ำยา)</span>
-              <output>฿<strong id="feasVar">17,000</strong></output>
-            </div>
-            <input type="range" id="feasVarIn" min="8000" max="40000" step="500" value="17000">
-            <div class="feasibility__field-scale"><small>฿8K</small><small>฿40K</small></div>
-          </label>
+          <p class="feasibility__assumption">
+            <strong>สมมติฐานคงที่</strong> · ลงทุน ฿1.69M · เปิด 24 ชม. 365 วัน · ต้นทุนผันแปร ฿<span id="feasVarPer">18</span>/คัน (น้ำ ไฟ น้ำยา)
+          </p>
         </div>
         <div class="feasibility__results">
           <div class="feasibility__kpi">
             <div class="feasibility__kpi-card">
-              <small>รายได้/เดือน</small>
-              <strong id="feasRevenue">฿95,040</strong>
-              <span><span id="feasCarsDay">32</span> คัน/วัน × ฿<span id="feasPrice2">99</span> × <span id="feasDays2">30</span> วัน</span>
+              <small>รายได้/เดือน (เฉลี่ยทั้งปี)</small>
+              <strong id="feasRevenue">฿104,775</strong>
+              <span><span id="feasCarsMonth">1,058</span> คัน/เดือน × ฿<span id="feasPrice2">99</span></span>
             </div>
             <div class="feasibility__kpi-card">
-              <small>OPEX/เดือน</small>
-              <strong id="feasOpex">฿32,500</strong>
-              <span>คงที่ ฿<span id="feasFixed2">15,500</span> + ผันแปร ฿<span id="feasVar2">17,000</span></span>
+              <small>OPEX/เดือน (เฉลี่ยทั้งปี)</small>
+              <strong id="feasOpex">฿34,544</strong>
+              <span>คงที่ ฿<span id="feasFixed2">15,500</span> + ผันแปร ~฿<span id="feasVarMonth">19,044</span></span>
             </div>
             <div class="feasibility__kpi-card feasibility__kpi-card--good">
-              <small>EBITDA/เดือน</small>
-              <strong id="feasEbitda">฿62,540</strong>
+              <small>EBITDA/เดือน (เฉลี่ยทั้งปี)</small>
+              <strong id="feasEbitda">฿70,231</strong>
               <span>รายได้ − OPEX · ก่อนหักค่าเสื่อม ดอกเบี้ย ภาษี</span>
             </div>
             <div class="feasibility__kpi-card feasibility__kpi-card--hero">
               <small>ระยะเวลาคืนทุน</small>
-              <strong id="feasPayback">~2.4 ปี</strong>
-              <span>฿1,790,000 ÷ EBITDA/ปี</span>
+              <strong id="feasPayback">~2.0 ปี</strong>
+              <span>฿1,690,000 ÷ EBITDA/ปี</span>
             </div>
             <div class="feasibility__kpi-card">
               <small>รวมกำไร 10 ปี</small>
-              <strong id="feasTotal10">฿5.71M</strong>
-              <span>EBITDA × 120 เดือน − ลงทุน</span>
+              <strong id="feasTotal10">฿6.74M</strong>
+              <span>EBITDA × 12 × 10 − ลงทุน</span>
             </div>
             <div class="feasibility__kpi-card">
               <small>IRR (ประมาณการ)</small>
-              <strong id="feasIrr">~42%</strong>
+              <strong id="feasIrr">~50%</strong>
               <span>วิธี simple ใช้ EBITDA เฉลี่ย 10 ปี</span>
             </div>
           </div>
+
           <div class="feasibility__chart">
-            <h4>กราฟ Cumulative Cash Flow (10 ปี)</h4>
+            <h4>รถเข้า-ออก รายวันในสัปดาห์</h4>
+            <svg class="feasibility__bars-svg" id="feasBarsWeek" viewBox="0 0 400 140" preserveAspectRatio="xMidYMid meet" aria-label="จำนวนรถ 7 วันในสัปดาห์"></svg>
+            <div class="feasibility__chart-axis feasibility__chart-axis--7">
+              <span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span><span>อา</span>
+            </div>
+          </div>
+
+          <div class="feasibility__chart">
+            <h4>รถเข้า-ออก รายเดือนทั้งปี · ตามฤดูกาล</h4>
+            <svg class="feasibility__bars-svg" id="feasBarsYear" viewBox="0 0 400 140" preserveAspectRatio="xMidYMid meet" aria-label="จำนวนรถรายเดือน 12 เดือน"></svg>
+            <div class="feasibility__chart-axis feasibility__chart-axis--12">
+              <span>ม.ค.</span><span>ก.พ.</span><span>มี.ค.</span><span>เม.ย.</span><span>พ.ค.</span><span>มิ.ย.</span><span>ก.ค.</span><span>ส.ค.</span><span>ก.ย.</span><span>ต.ค.</span><span>พ.ย.</span><span>ธ.ค.</span>
+            </div>
+          </div>
+
+          <div class="feasibility__chart">
+            <h4>กราฟ Cumulative Cash Flow · 10 ปี</h4>
             <svg class="feasibility__chart-svg" id="feasChart" viewBox="0 0 400 180" preserveAspectRatio="none">
               <line x1="0" y1="140" x2="400" y2="140" stroke="var(--line)" stroke-dasharray="3 3"/>
               <polygon id="feasChartFill" fill="rgba(246,73,25,.12)" points=""/>
@@ -2266,7 +2278,7 @@
       <div class="traffic traffic--wip" aria-disabled="true">
         <div class="traffic__wip-banner" role="status">
           <span class="traffic__wip-badge">อยู่ระหว่างการพัฒนา</span>
-          <p>เครื่องมือประเมินทำเลอัตโนมัติกำลังพัฒนาอยู่ · เบื้องต้นถ้าคุณอยากให้ทีมช่วยประเมิน ส่งข้อความผ่านฟอร์มติดต่อด้านล่างของหน้านี้ได้เลย</p>
+          <p>เครื่องมือประเมินทำเลอัตโนมัติกำลังพัฒนาอยู่ · ทีมจะติดต่อกลับหาคุณเพื่อประเมินทำเลเร็ว ๆ นี้</p>
         </div>
         <form class="traffic__form" aria-hidden="true">
           <p class="traffic__intro">วางลิงก์ Google Maps หรือพิกัด (lat, long) ของทำเลที่สนใจ · ระบบจะเช็ค POI รอบ ๆ (ปั๊ม · ร้านอาหาร · ชุมชน · คู่แข่ง) และคำนวณ density score ให้ทันที</p>
@@ -2476,6 +2488,91 @@
             </div>
           </div>
         </div>
+
+        <!-- Funnel diagram showing Promotor's conversion impact -->
+        <figure class="promotor__diagram" aria-label="แผนภาพ Funnel การเปลี่ยนรถผ่านทำเลให้เป็นลูกค้าประจำด้วย T-REX Promotor">
+          <h4 class="promotor__diagram-title">รถผ่านทำเล → ลูกค้าประจำ · กลไกการ convert</h4>
+          <div class="promotor__funnel">
+            <div class="funnel-step">
+              <div class="funnel-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 30 L14 18 L34 18 L40 30 Z"/>
+                  <line x1="8" y1="30" x2="40" y2="30"/>
+                  <path d="M16 20 L18 14 L30 14 L32 20" stroke-width="1.8" opacity=".6"/>
+                  <circle cx="15" cy="32" r="3" fill="currentColor"/>
+                  <circle cx="33" cy="32" r="3" fill="currentColor"/>
+                </svg>
+              </div>
+              <strong class="funnel-step__num">1,500</strong>
+              <span class="funnel-step__label">รถผ่านทำเล/วัน</span>
+              <small class="funnel-step__pct">100%</small>
+            </div>
+
+            <div class="funnel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12 L40 12 M32 6 L40 12 L32 18"/>
+              </svg>
+              <span class="funnel-arrow__pct">× 15%</span>
+            </div>
+
+            <div class="funnel-step funnel-step--active">
+              <div class="funnel-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="24" cy="14" r="5"/>
+                  <path d="M14 42 C 14 30 34 30 34 42"/>
+                  <path d="M34 18 L42 10 L40 14 L44 14" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <strong class="funnel-step__num">225</strong>
+              <span class="funnel-step__label">Promotor ชวนให้ลอง</span>
+              <small class="funnel-step__pct">15%</small>
+            </div>
+
+            <div class="funnel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12 L40 12 M32 6 L40 12 L32 18"/>
+              </svg>
+              <span class="funnel-arrow__pct">× 20%</span>
+            </div>
+
+            <div class="funnel-step funnel-step--try">
+              <div class="funnel-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 30 L14 20 L34 20 L36 30"/>
+                  <path d="M10 30 L38 30 L38 38 L10 38 Z"/>
+                  <path d="M16 14 Q 16 10 18 10 Q 18 14 16 14"/>
+                  <path d="M24 12 Q 24 8 26 8 Q 26 12 24 12"/>
+                  <path d="M32 14 Q 32 10 34 10 Q 34 14 32 14"/>
+                </svg>
+              </div>
+              <strong class="funnel-step__num">45</strong>
+              <span class="funnel-step__label">ลองล้างครั้งแรก</span>
+              <small class="funnel-step__pct">3%</small>
+            </div>
+
+            <div class="funnel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12 L40 12 M32 6 L40 12 L32 18"/>
+              </svg>
+              <span class="funnel-arrow__pct">× 40%</span>
+            </div>
+
+            <div class="funnel-step funnel-step--member">
+              <div class="funnel-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 6 L29 18 L42 19 L32 28 L35 41 L24 34 L13 41 L16 28 L6 19 L19 18 Z" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <strong class="funnel-step__num">18</strong>
+              <span class="funnel-step__label">ลูกค้าประจำ / Member</span>
+              <small class="funnel-step__pct">1.2%</small>
+            </div>
+          </div>
+          <figcaption class="promotor__diagram-caption">
+            ลูกค้าที่ <strong>Promotor ชวน</strong> มี Conversion rate <strong>สูงกว่า walk-in ~3 เท่า</strong> · เป็นปัจจัยหลักที่ทำให้สาขาเกิดใหม่โตเร็วในช่วง 90 วันแรก · ตัวเลขเป็นประมาณการจากทำเลปั๊มน้ำมันแบบ community-area
+          </figcaption>
+        </figure>
+
         <div class="promotor__details">
           <div class="promotor__col">
             <h4>หน้าที่หลัก</h4>
@@ -2517,7 +2614,7 @@
         <article class="mkt-card">
           <span class="mkt-card__num">01</span>
           <h3>e-Voucher</h3>
-          <p class="mkt-card__lead">คูปองดิจิทัล ส่งตรงผ่าน LINE OA · ลูกค้ากดรับและสแกนใช้ที่เครื่องได้ทันที</p>
+          <p class="mkt-card__lead">ซื้อก่อน คุ้มกว่า เก็บเป็นคูปองไว้ในระบบ · สร้างรายได้หมุนเวียน · ให้ความคุ้มค่าแก่ลูกค้าประจำ</p>
           <div class="mkt-card__use">
             <strong>Use case:</strong> แจกให้ลูกค้าใหม่ · โปรโมชันวันเกิด · กิจกรรมส่วนภูมิภาค
           </div>
@@ -2659,9 +2756,9 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=20261222d"></script>
-<script src="js/main.js?v=20261222d"></script>
-<script src="js/insider.js?v=20261222d"></script>
+<script src="js/config.js?v=20261222f"></script>
+<script src="js/main.js?v=20261222f"></script>
+<script src="js/insider.js?v=20261222f"></script>
 <script id="membership-vertical-script">
 (() => {
   "use strict";

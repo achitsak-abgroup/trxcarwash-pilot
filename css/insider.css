@@ -1023,6 +1023,17 @@ body.paywall-open{ overflow: hidden; }
 .feasibility__kpi-card--hero strong{ color: var(--sun); font-size: 26px; }
 .feasibility__kpi-card--hero span{ color: rgba(255,255,255,.65); }
 
+.feasibility__assumption{
+  font-size: 11px;
+  color: var(--mute);
+  line-height: 1.6;
+  padding: 10px 12px;
+  background: var(--panel);
+  border-radius: var(--radius-s);
+  margin-top: 4px;
+}
+.feasibility__assumption strong{ color: var(--carbon); font-weight: 700; }
+
 .feasibility__chart{
   background: #fff;
   border-radius: var(--radius-s);
@@ -1031,6 +1042,7 @@ body.paywall-open{ overflow: hidden; }
 }
 .feasibility__chart h4{ font-size: 13px; color: var(--carbon); margin-bottom: 10px; letter-spacing: .5px; }
 .feasibility__chart-svg{ width: 100%; height: 180px; display: block; }
+.feasibility__bars-svg{ width: 100%; height: 140px; display: block; }
 .feasibility__chart-axis{
   display: flex;
   justify-content: space-between;
@@ -1038,6 +1050,15 @@ body.paywall-open{ overflow: hidden; }
   color: var(--mute);
   margin-top: 4px;
 }
+.feasibility__chart-axis--7,
+.feasibility__chart-axis--12{
+  display: grid;
+  gap: 8px;
+  padding: 0 8px;
+  text-align: center;
+}
+.feasibility__chart-axis--7{ grid-template-columns: repeat(7, 1fr); }
+.feasibility__chart-axis--12{ grid-template-columns: repeat(12, 1fr); font-size: 9px; }
 .feasibility__note{
   font-size: 11px;
   color: var(--mute);
@@ -1373,6 +1394,126 @@ body.paywall-open{ overflow: hidden; }
 }
 .promotor__col li{ font-size: 13px; color: var(--ink); line-height: 1.6; }
 .promotor__col strong{ color: var(--carbon); font-weight: 700; }
+
+/* Promotor funnel diagram */
+.promotor__diagram{
+  margin: 24px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 24px;
+}
+.promotor__diagram-title{
+  font-family: var(--f-head);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--carbon);
+  text-align: center;
+  letter-spacing: .5px;
+  margin: 0 0 20px;
+}
+.promotor__funnel{
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.funnel-step{
+  --fs-color: var(--carbon);
+  --fs-bg: var(--panel);
+  background: var(--fs-bg);
+  border-radius: var(--radius-m);
+  padding: 16px 12px;
+  text-align: center;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  position: relative;
+}
+.funnel-step__icon{
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--fs-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.funnel-step__icon svg{ width: 28px; height: 28px; }
+.funnel-step__num{
+  font-family: var(--f-head);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--fs-color);
+  line-height: 1;
+}
+.funnel-step__label{
+  font-size: 11px;
+  color: var(--ink);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.funnel-step__pct{
+  font-family: var(--f-head);
+  font-size: 10px;
+  color: var(--mute);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+.funnel-step--active{ --fs-bg: #FFF1EA; --fs-color: var(--orange-600); }
+.funnel-step--try{ --fs-bg: var(--orange); --fs-color: #fff; }
+.funnel-step--try .funnel-step__label{ color: #fff; }
+.funnel-step--try .funnel-step__pct{ color: rgba(255,255,255,.75); }
+.funnel-step--member{ --fs-bg: var(--carbon); --fs-color: var(--sun); }
+.funnel-step--member .funnel-step__icon{ background: rgba(255,231,51,.15); color: var(--sun); }
+.funnel-step--member .funnel-step__label{ color: rgba(255,255,255,.85); }
+.funnel-step--member .funnel-step__pct{ color: rgba(255,231,51,.9); }
+
+.funnel-arrow{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--orange);
+  gap: 4px;
+}
+.funnel-arrow svg{ width: 32px; height: 20px; }
+.funnel-arrow__pct{
+  font-family: var(--f-head);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--orange-600);
+  background: var(--orange-100);
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: .5px;
+}
+
+.promotor__diagram-caption{
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.6;
+  text-align: center;
+  padding: 0 12px;
+}
+.promotor__diagram-caption strong{ color: var(--orange-600); font-weight: 800; }
+
+@media (max-width: 900px){
+  .promotor__funnel{
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .funnel-step{ padding: 14px; }
+  .funnel-arrow{
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+    padding: 4px 0;
+  }
+  .funnel-arrow svg{ transform: rotate(90deg); width: 20px; height: 20px; }
+}
 
 /* =============================================================
    Marketing Tools 2-col grid (secret #5)
