@@ -171,6 +171,59 @@
 })();
 
 /* =============================================================
+   >>> DEV-ONLY TEST BAR <<<
+   เปิดเฉพาะ localhost + achitsak-abgroup pilot repo
+   *** ตัดบล็อกนี้ออกทั้งก้อนก่อน PR ไปเว็บจริง ***
+   ค้นหา marker: DEV-TEST-BAR-REMOVE-BEFORE-PROD
+   (ทั้งใน insider.js และ insider.css)
+   ============================================================= */
+(function devTestBar() { // DEV-TEST-BAR-REMOVE-BEFORE-PROD
+  const h = location.hostname;
+  const isDev = h === '127.0.0.1' || h === 'localhost' || h === '' ||
+                h.indexOf('achitsak-abgroup.github.io') !== -1;
+  if (!isDev) return;
+
+  const bar = document.createElement('div');
+  bar.className = 'dev-bar';
+  bar.setAttribute('role', 'toolbar');
+  bar.setAttribute('aria-label', 'Dev test controls');
+  bar.innerHTML =
+    '<span class="dev-bar__tag">DEV</span>' +
+    '<span class="dev-bar__hint">สำหรับทีมทดสอบ (ไม่ขึ้นบนเว็บจริง)</span>' +
+    '<button type="button" class="dev-bar__btn" data-dev="reset">ล้างสถานะ + รีโหลด</button>' +
+    '<button type="button" class="dev-bar__btn" data-dev="autofill">กรอก paywall อัตโนมัติ</button>' +
+    '<button type="button" class="dev-bar__close" aria-label="ซ่อนแถบนี้">×</button>';
+  document.body.appendChild(bar);
+
+  bar.querySelector('[data-dev="reset"]').addEventListener('click', function () {
+    try { localStorage.removeItem('trx_insider_unlocked'); } catch (e) {}
+    location.reload();
+  });
+
+  bar.querySelector('[data-dev="autofill"]').addEventListener('click', function () {
+    const form = document.getElementById('paywallForm');
+    if (!form) { alert('ยังไม่มี paywall form (อาจปลดล็อกไปแล้ว · กด "ล้างสถานะ" ก่อน)'); return; }
+    const modal = document.getElementById('paywallModal');
+    if (modal && modal.hidden) {
+      modal.hidden = false;
+      document.body.classList.add('paywall-open');
+    }
+    const nameEl = form.querySelector('[name="name"]');
+    const phoneEl = form.querySelector('[name="phone"]');
+    const locEl = form.querySelector('[name="location"]');
+    const emailEl = form.querySelector('[name="email"]');
+    if (nameEl) nameEl.value = 'ทดสอบ ระบบ (DEV)';
+    if (phoneEl) phoneEl.value = '0812345678';
+    if (locEl) locEl.value = 'ปั๊ม PTT ทดสอบ · ถนนทดสอบ กม. 10';
+    if (emailEl) emailEl.value = 'dev-test@trxcarwash.local';
+  });
+
+  bar.querySelector('.dev-bar__close').addEventListener('click', function () {
+    bar.remove();
+  });
+})(); // DEV-TEST-BAR-REMOVE-BEFORE-PROD
+
+/* =============================================================
    Feasibility detailed calculator (secret #1)
    ============================================================= */
 (function () {
