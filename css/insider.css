@@ -1561,6 +1561,17 @@ body.paywall-open{ overflow: hidden; }
 .mkt-card__use strong{ color: var(--orange); letter-spacing: .5px; }
 .mkt-card__result{ background: var(--orange-100); }
 .mkt-card__result strong{ color: var(--orange-600); letter-spacing: .5px; }
+.mkt-card__terms{
+  font-size: 11px;
+  color: var(--mute);
+  line-height: 1.55;
+  padding: 10px 12px;
+  background: transparent;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-s);
+  margin-top: 6px;
+}
+.mkt-card__terms strong{ color: var(--carbon); font-weight: 700; letter-spacing: .3px; }
 
 /* =============================================================
    >>> DEV-ONLY TEST BAR <<<
