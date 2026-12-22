@@ -1716,6 +1716,15 @@ body.paywall-open{ overflow: hidden; }
    Print — Save as PDF (Catalog)
    ============================================================= */
 @media print{
+  /* Force browsers to print colors as designed (otherwise text on tinted bg = invisible) */
+  *, *::before, *::after{
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  @page{ size: A4; margin: 14mm 12mm; }
+
+  html, body{ background: #fff !important; color: #1C1A1A !important; }
+
   /* Hide interactive / floating UI */
   .fab-cluster,
   .dev-bar,
@@ -1725,15 +1734,80 @@ body.paywall-open{ overflow: hidden; }
   #paywallSentinel,
   .cta__hp,
   .nav__toggle,
-  .nav__cta{
+  .nav__cta,
+  .marquee,
+  .hero__sticker,
+  .promo-banner{
     display: none !important;
   }
 
-  /* Always include secret zone if unlocked (user unhides it via JS) */
+  /* Secret zone: show if unlocked */
   #secretZone:not([hidden]){ display: block !important; }
 
-  /* Reset heavy backgrounds for ink-saving printing */
-  body{ background: #fff !important; color: #1C1A1A !important; }
+  /* Keep brand colors on key sections */
+  .hero{
+    background: #F64919 !important;
+    color: #fff !important;
+    padding: 24px 0 !important;
+  }
+  .hero *{ color: #fff !important; }
+  .cta{ background: #F64919 !important; color: #fff !important; padding: 24px 0 !important; }
+  .cta *{ color: #fff !important; }
+  .foot{ background: #1C1A1A !important; color: #fff !important; }
+  .foot *{ color: #fff !important; }
+
+  /* WHY T-REX pinned-scroll — flatten for print so cards show, not overlay */
+  .why{ height: auto !important; min-height: 0 !important; }
+  .why__stage,
+  .why__stage *{ position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; transform: none !important; opacity: 1 !important; }
+  .why__stage{ padding: 0 !important; }
+  .why__card-list{
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  .why-card{
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #E5DED8 !important;
+    padding: 16px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    box-shadow: none !important;
+  }
+  /* Big faded brand text inside why-cards — force visible */
+  .why-card__big,
+  .why-card__big-sub,
+  .why-card__image{
+    color: #1C1A1A !important;
+    -webkit-text-fill-color: #1C1A1A !important;
+    background: transparent !important;
+    opacity: 1 !important;
+  }
+  .why-card__media{ max-height: 140px !important; overflow: hidden !important; }
+  .why-card__media img{ max-height: 140px !important; object-fit: cover !important; }
+
+  /* Dark/featured cards keep their contrast */
+  .compare-table__model--featured,
+  .compare-table__featured-cell,
+  .tier-card--plus,
+  .feasibility__kpi-card--hero,
+  .paywall-trigger{
+    background: #1C1A1A !important;
+    color: #fff !important;
+  }
+  .compare-table__model--featured *,
+  .tier-card--plus *,
+  .feasibility__kpi-card--hero *{ color: #fff !important; }
+  .tier-card--plus .tier-card__payback{ background: #F64919 !important; color: #fff !important; }
+  .tier-card--plus .tier-card__payback *{ color: #fff !important; }
+
+  /* Fix accent / gradient text that might render as transparent on light bg */
+  .accent{ color: #F64919 !important; -webkit-text-fill-color: #F64919 !important; }
+  .kicker{ background: #FEE7DF !important; color: #F64919 !important; }
 
   /* Avoid breaking cards in half */
   .compare-card,
@@ -1744,15 +1818,21 @@ body.paywall-open{ overflow: hidden; }
   .roadmap-step,
   .feasibility__kpi-card,
   .feasibility__chart,
-  .cost__item{
+  .cost__item,
+  .faq__item,
+  .why-card,
+  .section__header,
+  h2, h3, h4{
     break-inside: avoid;
     page-break-inside: avoid;
   }
+  h2, h3, h4{ page-break-after: avoid; }
 
-  /* Links show URL in brackets */
-  a[href^="http"]::after{ content: " (" attr(href) ")"; font-size: 10px; color: #888; }
+  /* Reduce decorative spacing */
+  .section{ padding: 20px 0 !important; }
+  .section__header{ margin-bottom: 14px !important; }
+  img{ max-width: 100% !important; height: auto !important; }
 
-  /* Section padding shrinks for print efficiency */
-  .section{ padding: 24px 0 !important; }
-  .hero{ padding: 32px 0 !important; }
+  /* Links show URL (only external, inline ones) */
+  main a[href^="http"]::after{ content: " (" attr(href) ")"; font-size: 9px; color: #777; word-break: break-all; }
 }
