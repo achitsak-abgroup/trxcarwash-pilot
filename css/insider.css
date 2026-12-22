@@ -1756,15 +1756,23 @@ body.paywall-open{ overflow: hidden; }
   .foot{ background: #1C1A1A !important; color: #fff !important; }
   .foot *{ color: #fff !important; }
 
-  /* WHY T-REX pinned-scroll — flatten for print so cards show, not overlay */
-  .why{ height: auto !important; min-height: 0 !important; }
+  /* WHY T-REX pinned-scroll — flatten for print (track eats 3+ pages of scroll height) */
+  .why,
+  .why__track,
   .why__stage,
-  .why__stage *{ position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; transform: none !important; opacity: 1 !important; }
-  .why__stage{ padding: 0 !important; }
-  .why__card-list{
+  .why__rail{
+    height: auto !important;
+    min-height: 0 !important;
+    position: static !important;
+    overflow: visible !important;
+    transform: none !important;
+    padding: 0 !important;
+  }
+  .why__rail{
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
+    gap: 10px !important;
+    width: 100% !important;
   }
   .why-card{
     position: static !important;
@@ -1773,22 +1781,88 @@ body.paywall-open{ overflow: hidden; }
     break-inside: avoid;
     page-break-inside: avoid;
     border: 1px solid #E5DED8 !important;
-    padding: 16px !important;
+    padding: 12px !important;
     min-height: 0 !important;
     height: auto !important;
     box-shadow: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: initial !important;
   }
-  /* Big faded brand text inside why-cards — force visible */
   .why-card__big,
-  .why-card__big-sub,
-  .why-card__image{
+  .why-card__big-sub{
     color: #1C1A1A !important;
     -webkit-text-fill-color: #1C1A1A !important;
     background: transparent !important;
     opacity: 1 !important;
+    font-size: 20px !important;
   }
-  .why-card__media{ max-height: 140px !important; overflow: hidden !important; }
-  .why-card__media img{ max-height: 140px !important; object-fit: cover !important; }
+  .why-card__media{
+    max-height: 120px !important;
+    min-height: 0 !important;
+    height: 120px !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+  .why-card__image{
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    max-height: 120px !important;
+  }
+  .why-card__fade{ display: none !important; }
+
+  /* MACHINE section — รูปใหญ่มาก cap ลง */
+  .machine__photo,
+  .machine__photo img{
+    max-height: 260px !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  .machine__grid{
+    gap: 12px !important;
+  }
+  .tx-tech__photo{
+    max-height: 180px !important;
+    height: 180px !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+  .tx-tech__photo img{
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    max-height: 180px !important;
+  }
+  .tx-tech__grid{
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .tx-tech__hero{ grid-column: 1 / -1 !important; }
+
+  /* AB GROUP section — การ์ดใหญ่ cap รูป */
+  .group__grid{
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .group-card{
+    min-height: 0 !important;
+    padding: 10px !important;
+  }
+  .group-card__media,
+  .group-card__media img{
+    max-height: 120px !important;
+    height: 120px !important;
+    object-fit: contain !important;
+    overflow: hidden !important;
+  }
 
   /* Dark/featured cards keep their contrast */
   .compare-table__model--featured,
