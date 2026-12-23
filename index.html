@@ -647,12 +647,15 @@
 </style>
 <style>
 @media screen {
-#paywallTrigger{background:linear-gradient(165deg,#fff7f1,#ffe1d1 58%,#fff5ee);padding:36px 0 40px;color:#251f1d;text-align:center}
+#paywallTrigger{background:#f64919;padding:36px 0 40px;color:#251f1d;text-align:center}
 #paywallTrigger::before,#paywallTrigger::after{content:none}
 #paywallTrigger .paywall-trigger__inner{width:94%;padding:0;max-width:960px;margin:auto}
-#paywallTrigger .paywall-trigger__badge{background:white;color:#af330d;font-size:14px;font-weight:700;letter-spacing:normal;margin:0;border-radius:24px;padding:6px 19px}
+#paywallTrigger .paywall-trigger__badge{display:block;width:min(100%,720px);box-sizing:border-box;background:#fee7df;color:#f64919;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:normal;margin:0 auto;border-radius:24px;padding:8px 14px}
+#members.section.members{background:#fff}
+#members .kicker.members__badge{width:100%;max-width:720px;box-sizing:border-box;justify-content:center;background:#fee7df;color:#f64919;padding:8px 14px}
+#members .kicker.members__badge svg{fill:currentColor}
 #paywallTrigger h2{color:#251f1d;font-size:clamp(23px,4.2vw,44px);line-height:1.21;margin:17px auto 27px;font-weight:900;letter-spacing:-.03em}
-#paywallTrigger h2 .accent{color:#f64919}
+#paywallTrigger h2 .accent{color:#fff}
 #paywallTrigger ul{display:grid;gap:11px;width:100%;max-width:none;padding:0;margin:0;list-style:none}
 #paywallTrigger li{display:grid;grid-template-columns:56px 1fr 46px;align-items:center;text-align:left;gap:20px;padding:16px 24px;background:white;border:1px solid white;border-radius:18px;box-shadow:0 4px 14px #97310909}
 #paywallTrigger li:hover{border-color:#f64919}
@@ -662,7 +665,7 @@
 #paywallTrigger li b{font-weight:inherit;color:#c4380b}
 #paywallTrigger li div>span b{font-weight:700}
 #paywallTrigger li svg{width:40px;color:#f64919}
-#paywallTrigger #paywallOpenBtn{margin:26px auto 0;background:#f64919;color:white;font-size:19px;font-weight:800;border-radius:38px;padding:15px 35px;box-shadow:0 7px 16px #f649192b}
+#paywallTrigger #paywallOpenBtn{margin:26px auto 0;background:#f64919;border-color:white;color:white;font-size:19px;font-weight:800;border-radius:38px;padding:15px 35px;box-shadow:0 7px 16px #f649192b}
 @media(max-width:700px){
 #paywallTrigger{padding:26px 0}
 #paywallTrigger .paywall-trigger__badge{font-size:12px}
