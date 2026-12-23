@@ -2714,7 +2714,7 @@
   const icon=list.querySelector('[data-membership-icon]');
   const label=list.querySelector('[data-membership-label]');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let index=0,paused=reduced.matches,hovering=false,focused=false,visible=!('IntersectionObserver' in window),timer=0,holdUntil=0;
+  let index=0,paused=true,hovering=false,focused=false,visible=!('IntersectionObserver' in window),timer=0,holdUntil=0;
   const delay=6500,manualHold=12000;
   function syncMotion(){
     list.classList.toggle('is-motion-paused',paused||reduced.matches||!visible||document.hidden);
@@ -2750,6 +2750,7 @@
   list.querySelector('[data-membership-next]').addEventListener('click',()=>manuallyShow(index+1));
   dots.forEach((dot,n)=>dot.addEventListener('click',()=>manuallyShow(n)));
   buttons.forEach((button,n)=>button.addEventListener('click',()=>manuallyShow(n)));
+  rows.forEach((row,n)=>row.addEventListener('mouseenter',()=>show(n)));
   rows.forEach((row,n)=>row.addEventListener('click',(event)=>{
     if(event.target.closest('a,button,input,select,textarea'))return;
     manuallyShow(n);
@@ -2767,6 +2768,14 @@
   show(0);syncPause();schedule();
 })();
 </script>
+<style>
+#members .members__header > p, #members .membership-list__toolbar,
+#members .membership-mascot-track {display:none!important}
+#members .membership-matrix__plan {visibility:hidden}
+#members .commit-tier__flag {font-family:'Itim',cursive!important;font-weight:400!important;font-size:16px;line-height:1.15}
+#members .membership-matrix__head > span:last-child {display:block;width:100%;max-width:136px;aspect-ratio:150/105;justify-self:center;align-self:end;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%20105%22%20stroke%3D%22%23f64919%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22white%22%3E%3Cg%20transform%3D%22rotate(-6%2076%2060)%22%3E%3Cpath%20d%3D%22M24%20105Q34%2088%2036%2044Q36%2022%2053%2020L103%2016Q122%2015%20123%2039L124%2055Q124%2065%20109%2067Q91%2069%2093%2082L98%20111%22%2F%3E%3Cpath%20d%3D%22M57%2044q5-12%2012%200M87%2055q10%2017%2022-2Z%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2233%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2232%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2257%22%20r%3D%226%22%20fill%3D%22%23ffc1a6%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M35%20102Q23%2093%2033%2088Q36%2078%2044%2084Q50%2075%2054%2086Q67%2089%2055%20102ZM92%20102Q78%2096%2085%2087Q86%2080%2094%2084Q101%2075%20104%2086Q117%2088%20106%20102Z%22%2F%3E%3Cpath%20d%3D%22M14%2035L5%2029M24%2023l-5-12M133%2059l10-4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center bottom/contain no-repeat}
+@media(max-width:800px){#members .membership-matrix__head > span:last-child{display:none} }
+</style>
 <script id="membership-commitment-script">
 
 (() => {
@@ -2826,7 +2835,7 @@
       if(preview)preview.textContent=prefix+details+' — ตัวอย่างข้อมูลที่จะส่งต่อไปยังฟอร์มติดต่อ (ยังไม่สมัครหรือชำระเงิน)';
     }
   }));
-  choose(terms[0]);
+  choose(terms.find(t=>t.dataset.commitmentMonths==='12') || terms[0]);
 })();
 
 </script>
