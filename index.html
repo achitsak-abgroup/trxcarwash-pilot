@@ -2773,8 +2773,16 @@
 #members .membership-mascot-track {display:none!important}
 #members .membership-matrix__plan {visibility:hidden}
 #members .commit-tier__flag {font-family:'Itim',cursive!important;font-weight:400!important;font-size:16px;line-height:1.15}
-#members .membership-matrix__head > span:last-child {display:block;width:100%;max-width:136px;aspect-ratio:150/105;justify-self:center;align-self:end;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%20105%22%20stroke%3D%22%23f64919%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22white%22%3E%3Cg%20transform%3D%22rotate(-6%2076%2060)%22%3E%3Cpath%20d%3D%22M24%20105Q34%2088%2036%2044Q36%2022%2053%2020L103%2016Q122%2015%20123%2039L124%2055Q124%2065%20109%2067Q91%2069%2093%2082L98%20111%22%2F%3E%3Cpath%20d%3D%22M57%2044q5-12%2012%200M87%2055q10%2017%2022-2Z%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2233%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2232%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2257%22%20r%3D%226%22%20fill%3D%22%23ffc1a6%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M35%20102Q23%2093%2033%2088Q36%2078%2044%2084Q50%2075%2054%2086Q67%2089%2055%20102ZM92%20102Q78%2096%2085%2087Q86%2080%2094%2084Q101%2075%20104%2086Q117%2088%20106%20102Z%22%2F%3E%3Cpath%20d%3D%22M14%2035L5%2029M24%2023l-5-12M133%2059l10-4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center bottom/contain no-repeat}
-@media(max-width:800px){#members .membership-matrix__head > span:last-child{display:none} }
+#members::before,#members::after{content:none!important}
+#members .members__heart{display:none!important}
+#members .members__header{margin-bottom:24px}
+#members .commit{margin:0 0 12px}
+#members .membership-list{margin-bottom:0;--peek-rex:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20126%22%20stroke%3D%22%23F64919%22%20stroke-width%3D%224.2%22%20fill%3D%22%23fff%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M40%20116%20Q49%2095%2051%2057%20Q52%2029%2074%2025%20L132%2016%20Q154%2013%20157%2035%20L159%2055%20Q161%2071%20146%2075%20L127%2080%20Q117%2083%20119%2096%20L122%20116%22%2F%3E%3Cpath%20d%3D%22M73%2057%20Q79%2044%2086%2055%20M117%2062%20Q126%2072%20141%2059%22%20fill%3D%22none%22%2F%3E%3Cg%20stroke%3D%22none%22%20fill%3D%22%23F64919%22%3E%3Cellipse%20cx%3D%22138%22%20cy%3D%2236%22%20rx%3D%222.5%22%20ry%3D%223.4%22%2F%3E%3Cellipse%20cx%3D%22149%22%20cy%3D%2234%22%20rx%3D%222.5%22%20ry%3D%223.4%22%2F%3E%3Cellipse%20cx%3D%2279%22%20cy%3D%2271%22%20rx%3D%228%22%20ry%3D%226.5%22%20fill%3D%22%23ffc1a6%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M39%20116%20Q39%20103%2054%20103%20Q69%20103%2069%20116%20Q69%20123%2054%20123%20Q39%20123%2039%20116Z%20M103%20116%20Q103%20103%20118%20103%20Q133%20103%20133%20116%20Q133%20123%20118%20123%20Q103%20123%20103%20116Z%22%2F%3E%3C%2Fsvg%3E")}
+#members .membership-matrix__head > span:last-child{display:block;width:120%;max-width:188px;aspect-ratio:200/126;justify-self:center;align-self:end;pointer-events:none;background:var(--peek-rex) center bottom/contain no-repeat;position:relative;z-index:2;transform:translateY(18px)}
+@media(max-width:800px){
+  #members .membership-matrix__head > span:last-child{display:none}
+  #members .membership-list::before{content:'';display:block;width:78px;height:49px;position:relative;margin:0 10px -3px auto;background:var(--peek-rex) center bottom/contain no-repeat;pointer-events:none;z-index:2}
+}
 </style>
 <script id="membership-commitment-script">
 
@@ -2783,6 +2791,8 @@
   const section=document.getElementById('members');
   if(!section)return;
   const list=section.querySelector('[data-membership-list]');
+  const promo=section.querySelector('aside.commit');
+  if(list && promo) list.before(promo);
   const terms=[...section.querySelectorAll('[data-commitment-months]')];
   const rows=[...section.querySelectorAll('.membership-row')];
   const summary=section.querySelector('[data-commitment-summary]');
