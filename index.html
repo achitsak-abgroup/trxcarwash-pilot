@@ -648,14 +648,16 @@
 <style>
 @media screen {
 #paywallTrigger{background:#f64919;padding:36px 0 40px;color:#251f1d;text-align:center}
-#paywallTrigger::before,#paywallTrigger::after{content:none}
+#paywallTrigger::before{content:"";position:absolute;inset:auto -12% -45% auto;width:min(820px,76vw);height:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),transparent 60%);opacity:1;pointer-events:none;transform:none}
+#paywallTrigger::after{content:none}
+@media(max-width:1100px){#paywallTrigger::before{bottom:-24vw;right:-23vw}}
 #paywallTrigger .paywall-trigger__inner{width:94%;padding:0;max-width:960px;margin:auto}
 #paywallTrigger .paywall-trigger__badge{display:block;width:min(100%,720px);box-sizing:border-box;background:#fee7df;color:#f64919;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:normal;margin:0 auto;border-radius:24px;padding:8px 14px}
 #members.section.members{background:#fff}
 #members .kicker.members__badge{width:100%;max-width:720px;box-sizing:border-box;justify-content:center;background:#fee7df;color:#f64919;padding:8px 14px}
 #members .kicker.members__badge svg{fill:currentColor}
-#paywallTrigger h2{color:#251f1d;font-size:clamp(23px,4.2vw,44px);line-height:1.21;margin:17px auto 27px;font-weight:900;letter-spacing:-.03em}
-#paywallTrigger h2 .accent{color:#fff}
+#paywallTrigger h2{color:#fff;font-size:clamp(23px,4.2vw,44px);line-height:1.21;margin:17px auto 27px;font-weight:900;letter-spacing:-.03em}
+#paywallTrigger h2 .accent{color:#ffe733}
 #paywallTrigger ul{display:grid;gap:11px;width:100%;max-width:none;padding:0;margin:0;list-style:none}
 #paywallTrigger li{display:grid;grid-template-columns:56px 1fr 46px;align-items:center;text-align:left;gap:20px;padding:16px 24px;background:white;border:1px solid white;border-radius:18px;box-shadow:0 4px 14px #97310909}
 #paywallTrigger li:hover{border-color:#f64919}
