@@ -645,6 +645,38 @@
 }
 @media print{#compare tbody th svg{display:none}}
 </style>
+<style>
+@media screen {
+#paywallTrigger{background:linear-gradient(165deg,#fff7f1,#ffe1d1 58%,#fff5ee);padding:36px 0 40px;color:#251f1d;text-align:center}
+#paywallTrigger::before,#paywallTrigger::after{content:none}
+#paywallTrigger .paywall-trigger__inner{width:94%;padding:0;max-width:960px;margin:auto}
+#paywallTrigger .paywall-trigger__badge{background:white;color:#af330d;font-size:14px;font-weight:700;letter-spacing:normal;margin:0;border-radius:24px;padding:6px 19px}
+#paywallTrigger h2{color:#251f1d;font-size:clamp(23px,4.2vw,44px);line-height:1.21;margin:17px auto 27px;font-weight:900;letter-spacing:-.03em}
+#paywallTrigger h2 .accent{color:#f64919}
+#paywallTrigger ul{display:grid;gap:11px;width:100%;max-width:none;padding:0;margin:0;list-style:none}
+#paywallTrigger li{display:grid;grid-template-columns:56px 1fr 46px;align-items:center;text-align:left;gap:20px;padding:16px 24px;background:white;border:1px solid white;border-radius:18px;box-shadow:0 4px 14px #97310909}
+#paywallTrigger li:hover{border-color:#f64919}
+#paywallTrigger li .paywall-trigger__num{display:grid;place-items:center;background:#ffede4;color:#d93909;border-radius:15px;font-size:25px;line-height:1;font-weight:900;width:56px;height:56px;box-shadow:none;margin:0}
+#paywallTrigger li strong{display:block;color:#251f1d;margin:0 0 3px;font-size:21px;font-weight:800;line-height:1.36}
+#paywallTrigger li div>span{display:block;margin:0;color:#5e5551;font-size:16px;line-height:1.5;text-wrap:pretty;opacity:1}
+#paywallTrigger li b{font-weight:inherit;color:#c4380b}
+#paywallTrigger li div>span b{font-weight:700}
+#paywallTrigger li svg{width:40px;color:#f64919}
+#paywallTrigger #paywallOpenBtn{margin:26px auto 0;background:#f64919;color:white;font-size:19px;font-weight:800;border-radius:38px;padding:15px 35px;box-shadow:0 7px 16px #f649192b}
+@media(max-width:700px){
+#paywallTrigger{padding:26px 0}
+#paywallTrigger .paywall-trigger__badge{font-size:12px}
+#paywallTrigger h2{font-size:6.15vw;margin:14px auto 20px}
+#paywallTrigger li{padding:14px 12px;grid-template-columns:36px 1fr;gap:6px 11px;align-items:start;border-radius:14px}
+#paywallTrigger li .paywall-trigger__num{width:36px;height:36px;font-size:18px;border-radius:10px}
+#paywallTrigger li div{grid-area:1/2/3/3}
+#paywallTrigger li svg{width:28px;grid-area:2/1;justify-self:center}
+#paywallTrigger li strong{font-size:17px}
+#paywallTrigger li div>span{font-size:14px;line-height:1.55}
+#paywallTrigger #paywallOpenBtn{font-size:17px;margin-top:20px}
+}
+}
+</style>
 </head>
 <body>
 
@@ -2080,57 +2112,20 @@
   <div class="container paywall-trigger__inner">
     <span class="paywall-trigger__badge">เนื้อหาสำหรับผู้สนใจลงทุน · สงวนสิทธิ์</span>
     <h2>มีอีก <span class="accent">5 บทวิเคราะห์เจาะลึก</span><br>ที่คุณต้องเห็นก่อนตัดสินใจลงทุน</h2>
-    <p class="paywall-trigger__sub">ลงทะเบียนครั้งเดียว · ดูได้ตลอด · ทีมติดต่อกลับเฉพาะคนที่พร้อมคุย</p>
 
     <ul class="paywall-trigger__benefits">
-      <li>
-        <span class="paywall-trigger__num">01</span>
-        <div>
-          <strong>Feasibility ระดับละเอียด แบบปรับตัวแปรได้</strong>
-          <span>ใส่จำนวนรถ ชั่วโมงเปิด ราคาต่อครั้ง ของทำเลคุณเอง · เห็น Payback / IRR / กราฟ Cash Flow 10 ปี ทันที</span>
-        </div>
-      </li>
-      <li>
-        <span class="paywall-trigger__num">02</span>
-        <div>
-          <strong>ประเมินจำนวนรถผ่านทำเลที่คุณสนใจ</strong>
-          <span>วางลิงก์ Google Maps หรือพิกัด · ทีมวิเคราะห์และส่งผลกลับให้ภายใน 24 ชั่วโมง</span>
-        </div>
-      </li>
-      <li>
-        <span class="paywall-trigger__num">03</span>
-        <div>
-          <strong>Customer Persona 4 กลุ่มลูกค้าหลัก</strong>
-          <span>พฤติกรรม ความต้องการ และจุดตัดสินใจ · เอาไปวางแผนคอนเทนต์และโปรโมชันในพื้นที่</span>
-        </div>
-      </li>
-      <li>
-        <span class="paywall-trigger__num">04</span>
-        <div>
-          <strong>สูตรลับ T-REX Promotor · ROI 2.5-3×</strong>
-          <span>วิธีใช้คนหน้าร้าน 7 วันแรกเร่งคืนทุน · ตารางเวลา · KPI · ค่าใช้จ่ายจริง</span>
-        </div>
-      </li>
-      <li>
-        <span class="paywall-trigger__num">05</span>
-        <div>
-          <strong>เครื่องมือการตลาดขั้นสูง 5 รายการ</strong>
-          <span>e-Voucher · Unlimited Membership · Coupon Code · Master Campaign · Content Marketing</span>
-        </div>
-      </li>
+      <li><span class="paywall-trigger__num">01</span><div><strong>Feasibility ระดับละเอียด แบบปรับตัวแปรได้</strong><span>ใส่จำนวนรถ ชั่วโมงเปิด ราคาต่อครั้ง ของทำเลคุณเอง · เห็น <b>Payback / IRR / กราฟ Cash Flow 10&nbsp;ปี</b> ทันที</span></div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v31h32M10 24l8-9 6 4L35 7m-9 0h9v9M12 33v-3m9 3v-8m9 8V22"/></svg></li>
+      <li><span class="paywall-trigger__num">02</span><div><strong>ประเมินจำนวนรถผ่านทำเลที่คุณสนใจ</strong><span>วางลิงก์ Google Maps หรือพิกัด · ทีมวิเคราะห์และส่งผลกลับให้<b>ภายใน 24&nbsp;ชั่วโมง</b></span></div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 31C14 24 9 18 9 13a11 11 0 0 1 22 0c0 5-5 11-11 18ZM10 28C-4 32 8 37 20 37s24-5 10-9"/><circle cx="20" cy="13" r="4"/></svg></li>
+      <li><span class="paywall-trigger__num">03</span><div><strong>Customer Persona <b>4 กลุ่มลูกค้าหลัก</b></strong><span>พฤติกรรม ความต้องการ และจุดตัดสินใจ · เอาไปวางแผนคอนเทนต์และโปรโมชันในพื้นที่</span></div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="12" r="7"/><path d="M9 34v-2a11 10 0 0 1 22 0v2ZM9 10a5 5 0 0 0 0 10m-1 3q-6 0-6 8h3m26-21a5 5 0 0 1 0 10m1 3q6 0 6 8h-3"/></svg></li>
+      <li><span class="paywall-trigger__num">04</span><div><strong>สูตรลับ T-REX Promotor · <b>ROI 2.5-3×</b></strong><span>วิธีใช้คนหน้าร้าน 7 วันแรกเร่งคืนทุน · ตารางเวลา · KPI · ค่าใช้จ่ายจริง</span></div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h10L29 6v26l-15-8H4ZM14 15v9m-6 0 3 11h6l-3-11m20-5h4m-5-6 4-4m-4 16 4 4"/></svg></li>
+      <li><span class="paywall-trigger__num">05</span><div><strong>เครื่องมือการตลาดขั้นสูง <b>5 รายการ</b></strong><span>e-Voucher · Unlimited Membership · Coupon Code · Master Campaign · Content Marketing</span></div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h32v8a4 4 0 0 0 0 8v8H4v-8a4 4 0 0 0 0-8ZM15 26l10-12"/><circle cx="15" cy="15" r="2"/><circle cx="25" cy="25" r="2"/></svg></li>
     </ul>
 
-    <ul class="paywall-trigger__trust">
-      <li>กรอกครั้งเดียว 30 วินาที</li>
-      <li>ฟรีทั้งหมด</li>
-      <li>ไม่มี spam ไม่ต้องยืนยันอีเมล</li>
-    </ul>
 
     <button type="button" class="btn btn--lg paywall-trigger__btn" id="paywallOpenBtn">
       ปลดล็อกทั้ง 5 บทเลย
       <svg class="btn__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
-    <p class="paywall-trigger__micro">กดปุ่มเดียว ดูเนื้อหาต่อได้ทันที · ไม่ต้องรออีเมลยืนยัน</p>
   </div>
 </section>
 
