@@ -697,6 +697,12 @@
   }
 }
 </style>
+<style id="support-card-photo-styles">
+/* Support card photographs only */
+#support .support-pillar { padding: 0; overflow: hidden; gap: 0; grid-template-rows: auto 1fr; min-width: 0; }
+#support .support-pillar__photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+#support .support-pillar__body { padding: 28px 24px; display: grid; gap: 14px; align-content: start; }
+</style>
 </head>
 <body>
 
@@ -1694,6 +1700,8 @@
     </header>
     <div class="support__grid">
       <article class="support-pillar">
+        <img class="support-pillar__photo" src="images/support-site-analysis.webp" alt="ทีมสำรวจทำเลและปริมาณรถสัญจร" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="support-pillar__body">
         <div class="support-pillar__icon">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M24 42 C 14 32 8 25 8 18 A 10 10 0 0 1 28 18 L 24 24 L 20 18 A 10 10 0 0 1 40 18 C 40 25 34 32 24 42 Z"/>
@@ -1702,8 +1710,11 @@
         </div>
         <h3>วิเคราะห์ทำเล</h3>
         <p>ทีมสำรวจสัญจรจริง · ประเมินปริมาณรถผ่าน · คำนวณคืนทุนจากข้อมูลหน้างาน · เลือกจุดลงที่คุ้มที่สุดก่อนลงทุน</p>
+        </div>
       </article>
       <article class="support-pillar">
+        <img class="support-pillar__photo" src="images/support-turnkey-installation.webp" alt="วิศวกรตรวจแบบติดตั้งเครื่องล้างรถ T-REX TX535" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="support-pillar__body">
         <div class="support-pillar__icon">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 42 L24 8 L42 42 Z"/>
@@ -1713,8 +1724,11 @@
         </div>
         <h3>ติดตั้งแบบครบจบ</h3>
         <p>Design-Build-Install turnkey · งานพื้น · ระบบน้ำ · ระบบไฟ · เครื่องและป้าย ครบในสัญญาเดียว · เปิดได้ภายใน 90 วัน</p>
+        </div>
       </article>
       <article class="support-pillar">
+        <img class="support-pillar__photo" src="images/support-preventive-maintenance.webp" alt="ช่างเทคนิคตรวจบำรุงรักษาแปรงเครื่องล้างรถ" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="support-pillar__body">
         <div class="support-pillar__icon">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="24" cy="24" r="16"/>
@@ -1724,8 +1738,11 @@
         </div>
         <h3>ซ่อมบำรุงเชิงรุก</h3>
         <p>PM 2 ครั้ง/ปี · ขยายประกันมอเตอร์ 4 ปี · เปลี่ยนแปรง EVA CottonBrush™ 1 ครั้งในสัญญา · ส่วนลดอะไหล่ 50%</p>
+        </div>
       </article>
       <article class="support-pillar">
+        <img class="support-pillar__photo" src="images/support-marketing.webp" alt="ทีมผลิตสื่อการตลาดถ่ายทำการล้างรถ" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="support-pillar__body">
         <div class="support-pillar__icon">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="8" y="12" width="32" height="24" rx="2"/>
@@ -1735,8 +1752,11 @@
         </div>
         <h3>การตลาดครบวงจร</h3>
         <p>Master Campaign จากส่วนกลางทุกไตรมาส · Facebook/TikTok Ads ฿50K/สาขา/3 เดือน · โปรโมชันในเครือ 500+ สาขา</p>
+        </div>
       </article>
       <article class="support-pillar">
+        <img class="support-pillar__photo" src="images/support-t-rex-promotor.webp" alt="พนักงานแนะนำลูกค้าสแกน QR เพื่อใช้บริการ" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="support-pillar__body">
         <div class="support-pillar__icon">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="18" cy="16" r="6"/>
@@ -1747,8 +1767,11 @@
         </div>
         <h3>T-REX Promotor</h3>
         <p>ทีมคนหน้าร้าน 7 วันแรก · แนะนำ · สอนสแกน QR · เปลี่ยนรถที่สัญจรในพื้นที่ให้มาลองใช้ครั้งแรก · เพิ่ม traffic ได้จริง</p>
+        </div>
       </article>
       <article class="support-pillar">
+        <img class="support-pillar__photo" src="images/support-customer-service-24h.webp" alt="เจ้าหน้าที่บริการลูกค้าและติดตามเครื่องล้างรถผ่านจอมอนิเตอร์" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="support-pillar__body">
         <div class="support-pillar__icon">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8 14 L40 14 L40 32 L24 32 L18 38 L18 32 L8 32 Z"/>
@@ -1757,6 +1780,7 @@
         </div>
         <h3>Customer Service 24 hrs</h3>
         <p>Call Center + LINE OA + ทีมเทคนิค on-call · ระบบ IoT monitoring แจ้งเตือนก่อนเครื่องเสีย · รับประกันเวลาตอบสนอง 4 ชม.</p>
+        </div>
       </article>
     </div>
   </div>
