@@ -41,36 +41,96 @@
       autoTimer = null;
     }
   }
+  let moving = false;
+  let motionId = 0;
+  let animations = [];
+  const box = modal.querySelector('.paywall__box');
+  const backdrop = modal.querySelector('.paywall__backdrop');
+  function stopMotion() {
+    motionId++;
+    animations.forEach(function (a) { a.cancel(); });
+    animations = [];
+    moving = false;
+    modal.classList.remove('paywall--moving');
+    if (reopenBtn) reopenBtn.classList.remove('paywall__reopen--moving');
+  }
+  function canAnimate() {
+    return box && backdrop && reopenBtn && typeof box.animate === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function animateFold(opening, done) {
+    moving = true;
+    const id = ++motionId;
+    modal.classList.add('paywall--moving');
+    if (opening) box.style.animation = 'none';
+    reopenBtn.classList.add('paywall__reopen--moving');
+    reopenBtn.hidden = false;
+    const d = reopenBtn.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const x = d.left + d.width/2 - b.left - b.width/2;
+    const y = d.top + d.height/2 - b.top - b.height/2;
+    const opt = {duration:550,easing:'cubic-bezier(.35,0,.2,1)',direction:opening?'reverse':'normal',fill:'both'};
+    const finish = function () {
+      if (id !== motionId) return;
+      done();
+      stopMotion();
+      if (!opening && !reopenBtn.hidden) {
+        reopenBtn.animate([{boxShadow:'0 0 0 0 rgba(255,255,255,.7)'},{boxShadow:'0 0 0 14px rgba(255,255,255,0)',transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:550});
+      }
+    };
+    try {
+      animations = [
+        box.animate([{transform:'none',opacity:1},{transform:'translate('+x*.65+'px,'+y*.82+'px) scale(.56)',opacity:1,offset:.61},{transform:'translate('+x+'px,'+y+'px) scale('+d.width/b.width+','+d.height/b.height+')',opacity:0}],opt),
+        backdrop.animate([{opacity:1},{opacity:0}],opt),
+        reopenBtn.animate([{opacity:0,transform:'scale(.8)'},{opacity:0,offset:.68},{opacity:1,transform:'scale(1)'}],opt)
+      ];
+      Promise.all(animations.map(function(a){return a.finished;})).then(finish,finish);
+    } catch (_) { finish(); }
+  }
   function openModal() {
-    if (isUnlocked() || !modal.hidden) return;
+    if (isUnlocked() || !modal.hidden || moving) return;
+    const restoring = reopenBtn && !reopenBtn.hidden;
     autoTriggered = true;
     cancelAutoTimer();
     if (observer) observer.disconnect();
-    if (reopenBtn) {
-      reopenBtn.hidden = true;
-      reopenBtn.setAttribute('aria-expanded', 'true');
-    }
     modal.hidden = false;
     document.body.classList.add('paywall-open');
-    const firstInput = form.querySelector('input[name="name"]');
-    if (firstInput) {
-      focusTimer = setTimeout(function () {
-        if (!modal.hidden) firstInput.focus({ preventScroll: true });
-      }, 100);
-    }
+    const finish = function () {
+      if (reopenBtn) {
+        reopenBtn.hidden = true;
+        reopenBtn.setAttribute('aria-expanded','true');
+      }
+      const firstInput = form.querySelector('input[name="name"]');
+      if (firstInput) focusTimer = setTimeout(function(){
+        if (!modal.hidden) firstInput.focus({preventScroll:true});
+      },100);
+    };
+    if (restoring && canAnimate()) animateFold(true,finish);
+    else finish();
   }
   function closeModal(minimize) {
+    if (moving && minimize) return;
     clearTimeout(focusTimer);
     cancelAutoTimer();
     autoTriggered = true;
     if (observer) observer.disconnect();
-    modal.hidden = true;
-    document.body.classList.remove('paywall-open');
-    if (reopenBtn) {
-      reopenBtn.setAttribute('aria-expanded', 'false');
-      reopenBtn.hidden = !minimize || isUnlocked();
-      if (!reopenBtn.hidden) reopenBtn.focus({ preventScroll: true });
+    const finish = function () {
+      modal.hidden = true;
+      document.body.classList.remove('paywall-open');
+      if (reopenBtn) {
+        reopenBtn.setAttribute('aria-expanded','false');
+        reopenBtn.hidden = !minimize || isUnlocked();
+        if (!reopenBtn.hidden) reopenBtn.focus({preventScroll:true});
+      }
+    };
+    if (minimize && reopenBtn && !isUnlocked()) {
+      const label = reopenBtn.querySelector('strong');
+      if (label) label.textContent = ['name','phone','location','email'].some(function(n){
+        const input = form.querySelector('[name="'+n+'"]');
+        return input && input.value.trim();
+      }) ? 'กลับไปกรอกต่อ' : 'เปิดแบบฟอร์ม';
     }
+    if (minimize && !isUnlocked() && !modal.hidden && canAnimate()) animateFold(false,finish);
+    else { stopMotion(); finish(); }
   }
 
   // If already unlocked, reveal and skip paywall wiring entirely.
