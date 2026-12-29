@@ -9,6 +9,7 @@
   const secretZone = document.getElementById('secretZone');
   const modal = document.getElementById('paywallModal');
   const openBtn = document.getElementById('paywallOpenBtn');
+  const reopenBtn = document.getElementById('paywallReopenBtn');
   const form = document.getElementById('paywallForm');
   const sentinel = document.getElementById('paywallSentinel');
   if (!secretZone || !modal || !form) return;
@@ -25,18 +26,51 @@
     secretZone.hidden = false;
     const trigger = document.getElementById('paywallTrigger');
     if (trigger) trigger.hidden = true;
+    if (reopenBtn) reopenBtn.hidden = true;
   }
 
-  // ---- Modal open / close ----
+  // ---- Modal open / minimize / restore ----
+  let autoTriggered = false;
+  let autoTimer = null;
+  let focusTimer = null;
+  let observer = null;
+
+  function cancelAutoTimer() {
+    if (autoTimer !== null) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  }
   function openModal() {
+    if (isUnlocked() || !modal.hidden) return;
+    autoTriggered = true;
+    cancelAutoTimer();
+    if (observer) observer.disconnect();
+    if (reopenBtn) {
+      reopenBtn.hidden = true;
+      reopenBtn.setAttribute('aria-expanded', 'true');
+    }
     modal.hidden = false;
     document.body.classList.add('paywall-open');
     const firstInput = form.querySelector('input[name="name"]');
-    if (firstInput) setTimeout(function () { firstInput.focus(); }, 100);
+    if (firstInput) {
+      focusTimer = setTimeout(function () {
+        if (!modal.hidden) firstInput.focus({ preventScroll: true });
+      }, 100);
+    }
   }
-  function closeModal() {
+  function closeModal(minimize) {
+    clearTimeout(focusTimer);
+    cancelAutoTimer();
+    autoTriggered = true;
+    if (observer) observer.disconnect();
     modal.hidden = true;
     document.body.classList.remove('paywall-open');
+    if (reopenBtn) {
+      reopenBtn.setAttribute('aria-expanded', 'false');
+      reopenBtn.hidden = !minimize || isUnlocked();
+      if (!reopenBtn.hidden) reopenBtn.focus({ preventScroll: true });
+    }
   }
 
   // If already unlocked, reveal and skip paywall wiring entirely.
@@ -46,25 +80,32 @@
   }
 
   if (openBtn) openBtn.addEventListener('click', openModal);
+  if (reopenBtn) reopenBtn.addEventListener('click', openModal);
   modal.querySelectorAll('[data-paywall-close]').forEach(function (el) {
-    el.addEventListener('click', closeModal);
+    el.addEventListener('click', function () { closeModal(true); });
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (e.key === 'Escape' && !modal.hidden) closeModal(true);
   });
 
-  // ---- Auto-trigger: open the modal once when the sentinel scrolls in ----
-  let autoTriggered = false;
+  // Wait one second after the sentinel becomes visible; cancel if the visitor
+  // scrolls away. Manual opening is immediate and cancels any pending trigger.
   if (sentinel && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(function (entries) {
+    observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting && !autoTriggered && !isUnlocked()) {
-          autoTriggered = true;
-          openModal();
+        if (!entry.isIntersecting) {
+          cancelAutoTimer();
+          return;
+        }
+        if (!autoTriggered && !isUnlocked() && autoTimer === null) {
+          autoTimer = setTimeout(function () {
+            autoTimer = null;
+            if (!autoTriggered && !isUnlocked()) openModal();
+          }, 1000);
         }
       });
     }, { threshold: 0.5 });
-    io.observe(sentinel);
+    observer.observe(sentinel);
   }
 
   // ---- "ยังไม่มีทำเล" checkbox toggles the location field ----
@@ -137,7 +178,7 @@
 
     // 1. Unlock + reveal RIGHT AWAY — no network wait.
     setUnlocked();
-    closeModal();
+    closeModal(false);
     revealSecret();
     const firstSecret = document.getElementById('feasibility');
     if (firstSecret) firstSecret.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -211,8 +252,12 @@
     if (!form) { alert('ยังไม่มี paywall form (อาจปลดล็อกไปแล้ว · กด "ล้างสถานะ" ก่อน)'); return; }
     const modal = document.getElementById('paywallModal');
     if (modal && modal.hidden) {
-      modal.hidden = false;
-      document.body.classList.add('paywall-open');
+      const opener = document.getElementById('paywallOpenBtn');
+      if (opener) opener.click();
+      if (modal.hidden) {
+        modal.hidden = false;
+        document.body.classList.add('paywall-open');
+      }
     }
     const nameEl = form.querySelector('[name="name"]');
     const phoneEl = form.querySelector('[name="phone"]');
