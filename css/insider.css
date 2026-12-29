@@ -1940,3 +1940,26 @@ body.paywall-open{ overflow: hidden; }
   /* Links show URL (only external, inline ones) */
   main a[href^="http"]::after{ content: " (" attr(href) ")"; font-size: 9px; color: #777; word-break: break-all; }
 }
+
+/* Support cards: inset the original icons into the photos */
+#support .support-pillar .support-pillar__photo { aspect-ratio: 8 / 5; }
+#support .support-pillar .support-pillar__body {
+  position: relative;
+  padding: 15px 19px 18px;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+#support .support-pillar__icon {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 15px;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border-radius: 11px;
+  box-shadow: 0 2px 9px rgb(0 0 0 / 14%);
+}
+#support .support-pillar__icon svg { width: 29px; height: 29px; }
+#support .support-pillar h3 { line-height: 1.45; }
+#support .support-pillar p { text-wrap: pretty; }
