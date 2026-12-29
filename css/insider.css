@@ -292,8 +292,9 @@
 .paywall--moving{pointer-events:none;}
 .paywall--moving .paywall__box{animation:none;}
 .paywall__reopen:focus-visible{outline:2px solid #262626;outline-offset:3px;}
-.paywall__close{width:auto;padding:0 14px;background:#ffede4;color:#b2350b;font-size:15px;font-weight:700;border-radius:18px;}
-.paywall__close:hover{background:#ffd6c5;}
+.paywall__close{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--carbon);font:600 23px/1 Arial,sans-serif;border-radius:50%;}
+.paywall__close:hover{background:var(--line);}
+.paywall__close:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
 @media(max-width:600px){
   .paywall__reopen{left:14px;bottom:max(14px,env(safe-area-inset-bottom));padding:11px 13px;gap:9px;max-width:calc(100vw - 88px);}
   .paywall__reopen strong{font-size:16px;}
